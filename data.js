@@ -96,43 +96,51 @@ export function content(t) {
         ],
       ],
     },
-    {
-      id: "stays",
-      title: "Rì Rào & Rạn San Hô",
-      tag: t("Personal project  ·  Hospitality", "Dự án cá nhân  ·  Lưu trú"),
+    ...[
+      {
+        id: "rirao",
+        title: "Rì Rào Home",
+        url: "https://homestay-ri-rao.vercel.app/",
+        intro: t(
+          "A seaside homestay website that helps guests explore rooms and plan their stay.",
+          "Website homestay ven biển, giúp khách tìm hiểu phòng nghỉ và chuẩn bị cho chuyến đi.",
+        ),
+        body: t(
+          "I built this independent React and TypeScript website for a homestay. Owners update rooms, rates, photos and services through a shared administration portal connected to Supabase.",
+          "Mình tự xây dựng website React và TypeScript cho homestay, phục vụ nhu cầu giới thiệu phòng nghỉ, hình ảnh và dịch vụ. Chủ nhà cập nhật nội dung qua trang quản trị chung kết nối Supabase.",
+        ),
+      },
+      {
+        id: "stays",
+        title: "Villa Rạn San Hô",
+        url: "https://villa-ran-san-ho.vercel.app/",
+        intro: t(
+          "A dedicated villa website with its own identity and owner-managed accommodation content.",
+          "Website riêng cho villa, giới thiệu không gian lưu trú và nội dung do chủ nhà tự quản lý.",
+        ),
+        body: t(
+          "A separate frontend and codebase for Villa Rạn San Hô. It shares administration infrastructure with Rì Rào while keeping each owner’s content and permissions scoped to their own property.",
+          "Giao diện và mã nguồn riêng cho Villa Rạn San Hô. Website dùng chung hạ tầng quản trị với Rì Rào, mỗi chủ nhà có quyền quản lý đúng cơ sở của mình.",
+        ),
+      },
+    ].map(({ id, title, url, intro, body }) => ({
+      id,
+      title,
+      intro,
+      body,
+      tag: t("Personal project · Hospitality", "Dự án cá nhân · Lưu trú"),
       tech: "React · TypeScript · Supabase",
-      intro: t(
-        "Two seaside stays with distinct websites and a shared dashboard that gives each owner control over their own content.",
-        "Hai website lưu trú ở Tam Tiến dùng chung một trang quản trị. Mỗi chủ nhà tự cập nhật phòng, giá và hình ảnh của cơ sở mình.",
-      ),
-      body: t(
-        "Rì Rào Home and Villa Rạn San Hô each need a distinct voice, but the people behind them do much of the same daily work. I built two independent React sites and a single administration portal.",
-        "Rì Rào Home và Villa Rạn San Hô có cách giới thiệu riêng, nhưng công việc hằng ngày của hai chủ nhà khá giống nhau. Mình tách mã nguồn của hai website và gom phần quản trị về một nơi.",
-      ),
       chapters: [
         [
-          t("Updating a room", "Khi chủ nhà đổi giá phòng"),
+          t("My contribution", "Phần mình thực hiện"),
           t(
-            "Owners edit room details, rates, bookings, photos and services. Supabase connects the admin portal to each public site, so a rate change is a content update that the owner can handle.",
-            "Chủ nhà có thể sửa thông tin phòng, giá, đặt chỗ, hình ảnh và dịch vụ. Dữ liệu từ trang quản trị đi qua Supabase đến website tương ứng. Nhờ vậy, chủ nhà có thể tự thay giá theo mùa mà không cần nhờ mình sửa mã nguồn.",
-          ),
-        ],
-        [
-          t(
-            "One portal, different access",
-            "Một trang quản trị, hai phạm vi truy cập",
-          ),
-          t(
-            "A property owner only has access to their own property. My administrator role lets me work across both. The key check is simple. When I sign in as one owner, can I ever see or change the other property’s data?",
-            "Tài khoản chủ nhà chỉ quản lý cơ sở được phân quyền. Với quyền quản trị cao nhất, mình có thể làm việc trên cả hai. Tình huống quan trọng cần kiểm tra là khi đăng nhập bằng tài khoản Rì Rào, người dùng có thể vô tình xem hoặc sửa dữ liệu của Rạn San Hô hay không.",
+            "Built the frontend, integrated Supabase and connected the site to a shared admin portal. Property owners manage their own rooms, rates, bookings, images and services. I maintain administrator access across both properties.",
+            "Xây dựng frontend, tích hợp Supabase và kết nối trang quản trị chung. Chủ nhà quản lý phòng, giá, đặt chỗ, ảnh và dịch vụ của cơ sở mình. Mình giữ quyền quản trị cao nhất trên cả hai cơ sở.",
           ),
         ],
       ],
-      links: [
-        ["Rì Rào Home", "https://homestay-ri-rao.vercel.app/"],
-        ["Villa Rạn San Hô", "https://villa-ran-san-ho.vercel.app/"],
-      ],
-    },
+      links: [[title, url]],
+    })),
   ];
   const skills = [
     [

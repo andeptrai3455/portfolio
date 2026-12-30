@@ -17,7 +17,7 @@ import "@fontsource-variable/inter";
 import "@fontsource/caveat/latin-500.css";
 import "./style.css";
 import { usePageMotion } from "./motion";
-import { Brands, Showcase, CaseStudy } from "./work";
+import { Brands, Showcase, CaseStudy, FloatingSkills } from "./work";
 import { Career } from "./career";
 import { Journal, Note } from "./journal";
 import { content } from "./data";
@@ -284,6 +284,7 @@ function App() {
               </div>
             </div>
             <div className="portrait">
+              <FloatingSkills />
               <Portrait vi={vi} />
               <div className="signature">
                 Lionel Tran
@@ -298,12 +299,42 @@ function App() {
           </div>
           <Brands />
           <Showcase
-            t={t} projects={projects.filter(project=>project.id!=="ocean")} slide={slide}
+            t={t}
+            projects={projects.filter((project) => project.id !== "ocean")}
+            slide={slide}
             beach={assets.beach}
-            open={(i) => setModal({ i: i+1 })}
+            open={(i) => setModal({ i: i + 1 })}
           />
           <Career {...{ t, jobs, skills, swim }} />
-          <section className="wrap resume" id="resume" data-section data-reveal><h2>{t("Your next teammate","Đồng đội tiếp theo của bạn")}<span>.</span></h2><p>{t("Explore my experience in a concise résumé.","Xem kinh nghiệm và công việc mình đã thực hiện trong CV.")}</p><div className="actions">{["VI","EN"].map(lang=><React.Fragment key={lang}><a className="cta" href={assets[lang]} target="_blank" rel="noopener">{t("View CV","Xem CV")} {lang} ↗</a><a className="outline" download href={assets[lang]}>{t("Download","Tải xuống")} {lang} ↓</a></React.Fragment>)}</div></section>
+          <section className="wrap resume" id="resume" data-section data-reveal>
+            <h2>
+              {t("Your next teammate", "Đồng đội tiếp theo của bạn")}
+              <span>.</span>
+            </h2>
+            <p>
+              {t(
+                "Explore my experience in a concise résumé.",
+                "Xem kinh nghiệm và công việc mình đã thực hiện trong CV.",
+              )}
+            </p>
+            <div className="actions">
+              {["VI", "EN"].map((lang) => (
+                <React.Fragment key={lang}>
+                  <a
+                    className="cta"
+                    href={assets[lang]}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {t("View CV", "Xem CV")} {lang} ↗
+                  </a>
+                  <a className="outline" download href={assets[lang]}>
+                    {t("Download", "Tải xuống")} {lang} ↓
+                  </a>
+                </React.Fragment>
+              ))}
+            </div>
+          </section>
           {email && (
             <section className="wrap" id="contact" data-section data-reveal>
               <h2>

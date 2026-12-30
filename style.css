@@ -1644,6 +1644,149 @@ dialog {
     overflow-x: auto;
   }
 }
-.resume{padding-block:90px;text-align:center}.resume .actions{justify-content:center;flex-wrap:wrap}.company-project{margin-top:22px}.company-project summary{font-size:18px;line-height:1.5}.company-project p{padding-bottom:20px}
-@media(hover:hover){.accordion details:hover{border-color:var(--blue)}.numbers>div{transition:transform .3s}.numbers>div:hover{transform:translateY(-7px)}.timeline article:hover h3{color:var(--blue)}}
-#contact{background:var(--soft);border-radius:32px;padding-inline:5%;margin-bottom:64px}
+.resume {
+  padding-block: 90px;
+  text-align: center;
+}
+.resume .actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.company-project {
+  margin-top: 22px;
+}
+.company-project summary {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.company-project p {
+  padding-bottom: 20px;
+}
+@media (hover: hover) {
+  .accordion details:hover {
+    border-color: var(--blue);
+  }
+  .numbers > div {
+    transition: transform 0.3s;
+  }
+  .numbers > div:hover {
+    transform: translateY(-7px);
+  }
+  .timeline article:hover h3 {
+    color: var(--blue);
+  }
+}
+#contact {
+  background: var(--soft);
+  border-radius: 32px;
+  padding-inline: 5%;
+  margin-bottom: 64px;
+}
+.floating-skills {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.floating-tech {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px #172b4d12;
+  animation: tech-float 5s ease-in-out var(--delay) infinite alternate;
+  color: var(--brand);
+  rotate: -7deg;
+}
+.floating-tech svg {
+  width: 27px;
+  height: 27px;
+}
+.floating-tech span {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tech-0 {
+  left: -5%;
+  top: 16%;
+}
+.tech-1 {
+  right: -2%;
+  top: 40%;
+  rotate: 8deg;
+}
+.tech-2 {
+  left: -8%;
+  top: 61%;
+  rotate: 5deg;
+}
+.tech-3 {
+  right: 1%;
+  top: 77%;
+  rotate: -5deg;
+}
+@keyframes tech-float {
+  to {
+    translate: 0 -14px;
+    rotate: 0deg;
+  }
+}
+.responsibilities {
+  padding-left: 19px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+.responsibilities li {
+  padding: 4px 0;
+}
+.rirao,
+.rirao:hover {
+  background: #f1e8d8;
+  color: #493b29;
+}
+.rirao .card-text {
+  width: 43%;
+}
+.rirao .browser {
+  rotate: 5deg;
+  filter: sepia(0.2);
+}
+.rirao .more {
+  background: #493b29;
+  color: white;
+}
+@media (max-width: 740px) {
+  .floating-tech {
+    padding: 9px;
+    border-radius: 13px;
+  }
+  .floating-tech svg {
+    width: 22px;
+    height: 22px;
+  }
+  .floating-tech span {
+    font-size: 11px;
+  }
+  .tech-0 {
+    left: -9%;
+  }
+  .tech-2 {
+    left: -8%;
+  }
+  .tech-1 {
+    right: -8%;
+  }
+  .tech-3 {
+    right: -9%;
+  }
+  .rirao .card-text {
+    width: 100%;
+  }
+}

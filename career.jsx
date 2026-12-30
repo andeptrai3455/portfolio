@@ -13,8 +13,8 @@ export function Career({ t, jobs, skills, swim }) {
             </h2>
             <p data-reveal>
               {t(
-                "I started as a frontend intern in Da Nang in 2022. Today I still write React every day, alongside planning a module and helping teammates get started.",
-                "Mình bắt đầu từ vị trí thực tập frontend ở Đà Nẵng năm 2022. Bây giờ, bên cạnh việc viết React mỗi ngày, mình còn lên kế hoạch cho một module và hướng dẫn các bạn mới vào nhóm.",
+                "Nearly five years building frontends, from an internship in February 2022 to module ownership at AvePoint. I work across implementation, maintenance and team coordination.",
+                "Gần 5 năm phát triển frontend, từ kỳ thực tập tháng 02/2022 đến phụ trách module tại AvePoint. Công việc của mình trải từ xây dựng tính năng, bảo trì hệ thống đến điều phối nhóm.",
               )}
             </p>
             <div className="numbers" data-reveal>
@@ -50,7 +50,77 @@ export function Career({ t, jobs, skills, swim }) {
                             "Năm cuối đại học, mình bắt đầu thực tập tại Monstarlab và có cơ hội đưa những gì đã học vào dự án thực tế.",
                           )}
                   </p>
-                  {index < 2 && <details className="company-project"><summary>{index===0?t("ISS · Vessel management · 06/2025–present","ISS · Quản lý tàu · 06/2025–nay"):t("Internal tools & sales websites","Ứng dụng nội bộ & website bán hàng")}<Plus/></summary><p>{index===0?t("React and TypeScript forms, tables, validation and REST APIs. Vessel registration, renaming and promotion workflows. Reusable components, investigation, bug fixing and refactoring across modules. Module ownership, task estimates, onboarding and coordination across Da Nang, Hanoi and China.","Phát triển form, bảng dữ liệu, validation và tích hợp REST API bằng React, TypeScript. Triển khai luồng đăng ký, đổi tên tàu và quản lý khuyến mãi. Xây dựng component dùng chung, điều tra lỗi, sửa lỗi và refactor giữa các module. Phụ trách module, chia việc, ước lượng thời gian và hướng dẫn thành viên mới."):t("Contributed to internal employee applications and sales projects for Japanese clients. Built interfaces from designs, implemented client-side logic, integrated APIs and fixed bugs as an intern and frontend developer.","Tham gia ứng dụng dành cho nhân viên nội bộ và dự án bán hàng cho khách hàng Nhật Bản. Triển khai giao diện theo thiết kế, xử lý logic phía client, tích hợp API và sửa lỗi từ giai đoạn thực tập đến Frontend Developer.")}</p></details>}
+                  {index < 2 && (
+                    <ul className="responsibilities">
+                      {(index === 0
+                        ? [
+                            t(
+                              "Build React / TypeScript forms, tables and validation for business workflows.",
+                              "Xây dựng form, bảng dữ liệu và validation bằng React / TypeScript theo nghiệp vụ.",
+                            ),
+                            t(
+                              "Integrate REST APIs and handle loading, empty and error states.",
+                              "Tích hợp REST API, xử lý trạng thái tải, dữ liệu trống và lỗi.",
+                            ),
+                            t(
+                              "Investigate defects and refactor shared components across existing modules.",
+                              "Điều tra lỗi, bảo trì module và refactor component dùng chung.",
+                            ),
+                            t(
+                              "Estimate work, distribute tasks, report progress and own a four-person module.",
+                              "Ước lượng thời gian, phân chia công việc, báo cáo tiến độ và phụ trách module 4 người.",
+                            ),
+                            t(
+                              "Onboard teammates and support modules across Da Nang, Hanoi and China.",
+                              "Hướng dẫn thành viên mới, hỗ trợ các module tại Đà Nẵng, Hà Nội và Trung Quốc.",
+                            ),
+                          ]
+                        : [
+                            t(
+                              "Joined as an intern and continued as a frontend developer.",
+                              "Bắt đầu với vai trò thực tập sinh, sau đó tiếp tục làm Frontend Developer.",
+                            ),
+                            t(
+                              "Contributed to internal employee applications and sales websites for Japanese clients.",
+                              "Tham gia ứng dụng nội bộ và website bán hàng cho khách hàng Nhật Bản.",
+                            ),
+                            t(
+                              "Implemented designs, client-side logic, API integration and bug fixes with the project team.",
+                              "Triển khai thiết kế, logic phía client, tích hợp API và sửa lỗi cùng nhóm dự án.",
+                            ),
+                          ]
+                      ).map((text) => (
+                        <li key={text}>{text}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {index < 2 && (
+                    <details className="company-project">
+                      <summary>
+                        {index === 0
+                          ? t(
+                              "ISS · Vessel management · 06/2025–present",
+                              "ISS · Quản lý tàu · 06/2025–nay",
+                            )
+                          : t(
+                              "Internal tools & sales websites",
+                              "Ứng dụng nội bộ & website bán hàng",
+                            )}
+                        <Plus />
+                      </summary>
+                      <p>
+                        {index === 0
+                          ? t(
+                              "React and TypeScript forms, tables, validation and REST APIs. Vessel registration, renaming and promotion workflows. Reusable components, investigation, bug fixing and refactoring across modules. Module ownership, task estimates, onboarding and coordination across Da Nang, Hanoi and China.",
+                              "Phát triển form, bảng dữ liệu, validation và tích hợp REST API bằng React, TypeScript. Triển khai luồng đăng ký, đổi tên tàu và quản lý khuyến mãi. Xây dựng component dùng chung, điều tra lỗi, sửa lỗi và refactor giữa các module. Phụ trách module, chia việc, ước lượng thời gian và hướng dẫn thành viên mới.",
+                            )
+                          : t(
+                              "Contributed to internal employee applications and sales projects for Japanese clients. Built interfaces from designs, implemented client-side logic, integrated APIs and fixed bugs as an intern and frontend developer.",
+                              "Tham gia ứng dụng dành cho nhân viên nội bộ và dự án bán hàng cho khách hàng Nhật Bản. Triển khai giao diện theo thiết kế, xử lý logic phía client, tích hợp API và sửa lỗi từ giai đoạn thực tập đến Frontend Developer.",
+                            )}
+                      </p>
+                    </details>
+                  )}
                 </div>
               </article>
             ))}

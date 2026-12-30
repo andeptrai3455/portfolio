@@ -24,6 +24,7 @@ import {
   siSass,
 } from "simple-icons";
 import ocean from "./assets/ocean.webp";
+import rirao from "./assets/rirao.jpg";
 import { scrollToSlide } from "./motion";
 
 const brands = [
@@ -59,6 +60,27 @@ function BrandGroup({ duplicate }) {
             </svg>
           )}
           {icon.title}
+        </div>
+      ))}
+    </div>
+  );
+}
+export function FloatingSkills() {
+  return (
+    <div
+      className="floating-skills"
+      aria-label="React, TypeScript, Redux, Tailwind CSS"
+    >
+      {[siReact, siTypescript, siRedux, siTailwindcss].map((icon, i) => (
+        <div
+          className={"floating-tech tech-" + i}
+          key={icon.title}
+          style={{ "--brand": "#" + icon.hex, "--delay": i * -0.9 + "s" }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d={icon.path} />
+          </svg>
+          <span>{icon.title}</span>
         </div>
       ))}
     </div>
@@ -115,7 +137,7 @@ function Phone({ t }) {
   );
 }
 
-function Browser({ beach }) {
+function Browser({ beach, title }) {
   return (
     <div className="browser" aria-hidden="true">
       <div className="browser-bar">
@@ -123,12 +145,13 @@ function Browser({ beach }) {
         <i />
         <i />
         <span>
-          <LockKeyhole /> Villa Rạn San Hô
+          <LockKeyhole /> {title}
         </span>
       </div>
       <img alt="" loading="lazy" src={beach} />
       <div className="resort">
-        Rạn San Hô<small>VILLA · TAM TIẾN</small>
+        {title}
+        <small>VILLA · TAM TIẾN</small>
       </div>
     </div>
   );
@@ -212,7 +235,10 @@ export function Showcase({ t, projects, beach, slide, open }) {
                     {id === "family" ? (
                       <Phone t={t} />
                     ) : (
-                      <Browser beach={beach} />
+                      <Browser
+                        beach={id === "rirao" ? rirao : beach}
+                        title={title}
+                      />
                     )}
                   </div>
                 )}
