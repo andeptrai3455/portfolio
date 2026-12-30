@@ -172,16 +172,47 @@ try {
   } else {
     assert.equal(await cv.getAttribute("href"), "#about");
   }
-  for (const selector of [".card", ".post"]) {
-    await p.locator(selector).first().click();
-    await p.locator("dialog[open]").waitFor();
-    await p.keyboard.press("Escape");
-    await p.locator("dialog[open]").waitFor({ state: "hidden" });
-  }
-  await p.evaluate(() =>
-    scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
-  );
+  assert.equal(await p.locator(".post").count(), 0);
+  await p.locator(".cta").first().click();
+  const details = async (page, selector) => {
+    await page.locator(selector).first().click();
+    await page.locator("dialog[open]").waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("dialog[open]").waitFor({ state: "hidden" });
+  };
+  await details(p, ".ocean");
   await pose(p, 0);
+  await p.locator(".stepper button").last().click();
+  await p.waitForFunction(
+    () =>
+      Number(
+        document.querySelector(".rail").style.getPropertyValue("--slide"),
+      ) === 1,
+  );
+  await details(p, ".family");
+  await p.locator(".stepper button").last().press("ArrowRight");
+  await p.waitForFunction(
+    () =>
+      Number(
+        document.querySelector(".rail").style.getPropertyValue("--slide"),
+      ) === 2,
+  );
+  await details(p, ".stays");
+  await p.locator("nav a[href$='#skills']").click();
+  await p.locator("summary").last().click();
+  await p.locator("details[open]").last().locator("li").first().waitFor();
+  const popup = modeOffline ? null : p.waitForEvent("popup");
+  await p.locator(".blog-link").click();
+  const blog = popup ? await popup : p;
+  await blog.locator(".post").first().waitFor();
+  assert.equal(await blog.locator(".post").count(), 6);
+  await blog.locator("input[type=search]").fill("Redux");
+  assert.equal(await blog.locator(".post").count(), 1);
+  await details(blog, ".post");
+  await blog.locator(".back").first().click();
+  await blog.locator(".art img").waitFor();
+  if (popup) await blog.close();
+  console.log("Project rail, skills, blog search and article dialog passed");
   await p.close();
   const m = await openPage({
     viewport: { width: 390, height: 844 },
@@ -212,6 +243,7 @@ try {
     viewport: { width: 820, height: 800 },
     reducedMotion: "reduce",
   });
+  assert.equal(await r.locator(".stepper").isVisible(), false);
   await r.mouse.move(15, 200);
   await r.waitForTimeout(550);
   await noOverflow(r);

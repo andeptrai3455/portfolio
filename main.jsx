@@ -11,12 +11,15 @@ import {
   X,
   ArrowUp,
   Fish,
-  Ship,
-  Heart,
   Globe,
 } from "lucide-react";
 import "@fontsource-variable/inter";
+import "@fontsource/caveat/latin-500.css";
 import "./style.css";
+import { usePageMotion } from "./motion";
+import { Brands, Showcase, CaseStudy } from "./work";
+import { Career } from "./career";
+import { Journal, Note } from "./journal";
 import { content } from "./data";
 import { Portrait } from "./portrait/Portrait";
 const offline = import.meta.env.MODE === "offline";
@@ -53,26 +56,34 @@ function preference(key, value) {
     return null;
   }
 }
+function route() {
+  if (offline) return location.hash === "#blog" ? "blog" : "home";
+  if (/^\/blog\/?$/.test(location.pathname)) return "blog";
+  return ["/", "/index.html"].includes(location.pathname) ? "home" : "missing";
+}
 function App() {
-  const [vi, V] = useState(
+  const [page, setPage] = useState(route);
+  const [slide, setSlide] = useState(0);
+
+  const [vi, setVi] = useState(() =>
       (preference("lang") || navigator.language).startsWith("vi"),
     ),
-    [dark, D] = useState(preference("theme") === "dark"),
-    [sound, S] = useState(false),
-    [menu, M] = useState(false),
-    [modal, P] = useState(null),
-    [active, A] = useState("home"),
-    [fish, F] = useState(false),
-    [draft, B] = useState("");
+    [dark, setDark] = useState(() => preference("theme") === "dark"),
+    [sound, setSound] = useState(false),
+    [menu, setMenu] = useState(false),
+    [modal, setModal] = useState(null),
+    [active, setActive] = useState("home"),
+    [fish, setFish] = useState(false),
+    [draft, setDraft] = useState("");
   const dialog = useRef(),
     audio = useRef();
   const t = (a, b) => (vi ? b : a),
-    { jobs, projects, posts } = content(t);
+    { jobs, projects, posts, skills } = content(t);
   const nav = {
     home: t("Home", "Trang chủ"),
     work: t("Work", "Dự án"),
-    about: t("About", "Giới thiệu"),
-    journal: t("Journal", "Bài viết"),
+    about: t("Experience", "Kinh nghiệm"),
+    skills: t("Skills", "Kỹ năng"),
     ...(email ? { contact: t("Contact", "Liên hệ") } : {}),
   };
   useEffect(() => {
@@ -80,38 +91,33 @@ function App() {
     document.documentElement.classList.toggle("dark", dark);
   }, [vi, dark]);
   useEffect(() => {
-    if (modal) dialog.current.showModal();
-    else dialog.current.close();
+    if (modal) {
+      dialog.current.showModal();
+      dialog.current.scrollTop = 0;
+    } else dialog.current.close();
   }, [modal]);
+  usePageMotion(page, vi, setActive, setSlide);
   useEffect(() => {
-    const ship = document.querySelector(".v2");
-    if (ship) watcher.observe(ship);
-    const scroll = () => {
-      A(
-        innerHeight + scrollY >= document.documentElement.scrollHeight - 5
-          ? email
-            ? "contact"
-            : "journal"
-          : Object.keys(nav)
-              .filter(
-                (id) =>
-                  document.getElementById(id)?.getBoundingClientRect().top <
-                  innerHeight * 0.38,
-              )
-              .pop() || "home",
-      );
+    document.title =
+      (page === "blog" ? "Blog · " : "") + "Trần Ngọc An — Software Developer";
+    const jump = document.getElementById(location.hash.slice(1));
+    if (jump)
+      requestAnimationFrame(() => jump.scrollIntoView({ behavior: "instant" }));
+  }, [page]);
+  useEffect(() => {
+    const change = () => {
+      setPage(route());
+      setMenu(false);
+      setModal(null);
     };
-    scroll();
-    window.addEventListener("scroll", scroll);
-    let obs = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("show");
-      }),
-    );
-    document.querySelectorAll("section").forEach((s) => obs.observe(s));
+    const escape = (e) => {
+      if (e.key === "Escape") setMenu(false);
+    };
+    window.addEventListener("hashchange", change);
+    window.addEventListener("keydown", escape);
     return () => {
-      obs.disconnect();
-      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("keydown", escape);
     };
   }, []);
   function click(on) {
@@ -127,21 +133,26 @@ function App() {
     o.stop(c.currentTime + 0.1);
   }
   function swim() {
-    F(true);
-    setTimeout(() => F(false), 7200);
+    setFish(true);
+    setTimeout(() => setFish(false), 7200);
   }
-  let data = modal?.kind === "post" ? posts[modal.i] : projects[modal?.i];
+
   const language = vi ? "VI" : "EN";
   return (
     <div
       onClick={(e) => {
-        if (e.target.closest("button,a") && !e.target.closest(".sound"))
+        if (e.target.closest("button,a,summary") && !e.target.closest(".sound"))
           click(sound);
       }}
     >
       <header>
+        <div className="progress" />
         <div className="wrap bar">
-          <a href={anchor + "home"} aria-label="An" onClick={() => M(false)}>
+          <a
+            href={anchor + "home"}
+            aria-label="Trần Ngọc An"
+            onClick={() => setMenu(false)}
+          >
             <img className="logo" alt="Trần Ngọc An" src={assets.logo} />
           </a>
           <nav className={menu ? "open" : ""}>
@@ -149,12 +160,23 @@ function App() {
               <a
                 key={id}
                 className={active === id ? "active" : ""}
+                aria-current={active === id ? "location" : undefined}
                 href={anchor + id}
-                onClick={() => M(false)}
+                onClick={() => setMenu(false)}
               >
                 {n}
               </a>
             ))}
+            <a
+              aria-current={page === "blog" ? "page" : undefined}
+              className={"blog-link " + (page === "blog" ? "active" : "")}
+              href={offline ? "#blog" : "/blog"}
+              target={!offline && page !== "blog" ? "_blank" : undefined}
+              rel="noopener"
+              onClick={() => setMenu(false)}
+            >
+              Blog{page !== "blog" && !offline && <ArrowUpRight />}
+            </a>
           </nav>
           <div className="tools">
             <button
@@ -162,7 +184,7 @@ function App() {
               aria-pressed={sound}
               title={t("Sound", "Âm thanh")}
               onClick={() => {
-                S(!sound);
+                setSound(!sound);
                 click(!sound);
               }}
             >
@@ -177,7 +199,7 @@ function App() {
               title={t("Dark mode", "Chế độ tối")}
               aria-pressed={dark}
               onClick={() => {
-                D(!dark);
+                setDark(!dark);
                 preference("theme", dark ? "light" : "dark");
               }}
             >
@@ -187,7 +209,7 @@ function App() {
               className="lang"
               title={t("Switch to Vietnamese", "Chuyển sang tiếng Anh")}
               onClick={() => {
-                V(!vi);
+                setVi(!vi);
                 preference("lang", vi ? "en" : "vi");
               }}
             >
@@ -197,16 +219,22 @@ function App() {
             <button
               className="mobile"
               aria-label="Menu"
-              onClick={() => M(!menu)}
+              aria-expanded={menu}
+              onClick={() => setMenu(!menu)}
             >
               {menu ? <X /> : <Menu />}
             </button>
           </div>
         </div>
       </header>
-      {!offline &&
-      location.pathname !== "/" &&
-      location.pathname !== "/index.html" ? (
+      {page === "blog" ? (
+        <Journal
+          t={t}
+          posts={posts}
+          home={anchor + "home"}
+          open={(i) => setModal({ kind: "post", i })}
+        />
+      ) : page === "missing" ? (
         <main className="wrap hero">
           <div>
             <h1>
@@ -217,8 +245,8 @@ function App() {
           <Portrait vi={vi} />
         </main>
       ) : (
-        <main className="wrap">
-          <div className="hero" id="home">
+        <main>
+          <div className="hero wrap" id="home" data-section>
             <div className="intro">
               <div className="location">
                 <i />
@@ -230,8 +258,8 @@ function App() {
               <h2>Software Developer</h2>
               <p>
                 {t(
-                  "I build frontends with React. At AvePoint, I work on vessel management software. At home, I built an app to help my wife and me care for our baby.",
-                  "Mình làm frontend với React. Ở AvePoint, mình phát triển phần mềm quản lý tàu. Ở nhà, mình viết ứng dụng để hai vợ chồng cùng chăm con.",
+                  "I build frontends with React at AvePoint, where I coordinate a team of four. At home, I built an app to help my wife and me care for our baby.",
+                  "Mình làm frontend với React tại AvePoint và phụ trách nhóm 4 người. Ở nhà, mình viết ứng dụng để hai vợ chồng cùng chăm con.",
                 )}
               </p>
               <div className="actions">
@@ -255,88 +283,28 @@ function App() {
                 )}
               </div>
             </div>
-            <Portrait vi={vi} />
-          </div>
-          <section id="work">
-            <h2>
-              {t("Selected work", "Dự án tiêu biểu")}
-              <span>.</span>
-            </h2>
-            <div className="grid">
-              {projects.map(([title, tech], i) => (
-                <button className="card" key={i} onClick={() => P({ i })}>
-                  <div className={"visual v" + i}>
-                    {!i ? (
-                      <div className="phone">
-                        <small>9:41</small>
-                        <Heart fill="#ed836d" stroke="none" />
-                        <strong>Chăm Con</strong>
-                        <p>Tuần thai thứ 24</p>
-                        <div>♡　Cùng nhau đón bé</div>
-                      </div>
-                    ) : i === 1 ? (
-                      <img src={assets.beach} alt="" />
-                    ) : (
-                      <Ship />
-                    )}
-                  </div>
-                  <h3>
-                    {title}
-                    <ArrowUpRight />
-                  </h3>
-                  {tech}
-                </button>
-              ))}
+            <div className="portrait">
+              <Portrait vi={vi} />
+              <div className="signature">
+                Lionel Tran
+                <svg viewBox="0 0 90 58" fill="none" aria-hidden="true">
+                  <path
+                    pathLength="1"
+                    d="M83 3C81 28 54 33 54 19C54 6 81 21 62 39C49 51 23 49 5 37M20 35L4 37L12 51"
+                  />
+                </svg>
+              </div>
             </div>
-          </section>
-          <section id="about">
-            <h2>
-              {t("About me", "Giới thiệu")}
-              <span>.</span>
-            </h2>
-            <p className="bio">
-              {t(
-                "I’m An, also known as Lionel Tran. I’ve been building frontends since 2022. Away from my keyboard, you’ll find me watching football, playing games or tending to my aquarium.",
-                "Mình là An, tên tiếng Anh là Lionel Tran. Mình làm frontend từ năm 2022. Ngoài giờ làm, mình thích xem bóng đá, chơi game và chăm bể cá.",
-              )}{" "}
-              <button onClick={swim} aria-label="Aquarium">
-                <Fish />
-              </button>
-            </p>
-            {jobs.map(([date, name, role, body]) => (
-              <article key={date}>
-                <small>{date}</small>
-                <div>
-                  <h3>{name}</h3>
-                  {role}
-                  <p>{body}</p>
-                </div>
-              </article>
-            ))}
-            <p>
-              React · TypeScript · Redux Toolkit · Zustand · Fluent UI · SCSS ·
-              Tailwind CSS · Git
-            </p>
-          </section>
-          <section id="journal">
-            <h2>
-              {t("Journal", "Bài viết")}
-              <span>.</span>
-            </h2>
-            {posts.map(([label, title], i) => (
-              <button
-                className="post"
-                key={i}
-                onClick={() => P({ kind: "post", i })}
-              >
-                <small>{label}</small>
-                <h3>{title}</h3>
-                <ArrowUpRight />
-              </button>
-            ))}
-          </section>
+          </div>
+          <Brands />
+          <Showcase
+            {...{ t, projects, slide }}
+            beach={assets.beach}
+            open={(i) => setModal({ i })}
+          />
+          <Career {...{ t, jobs, skills, swim }} />
           {email && (
-            <section id="contact">
+            <section className="wrap" id="contact" data-section data-reveal>
               <h2>
                 {t("Get in touch", "Liên hệ")}
                 <span>.</span>
@@ -352,7 +320,7 @@ function App() {
                   )}
                 </div>
                 <form
-                  onChange={() => B("")}
+                  onChange={() => setDraft("")}
                   onSubmit={(e) => {
                     e.preventDefault();
                     let { name, from, message } = Object.fromEntries(
@@ -367,7 +335,7 @@ function App() {
                       encodeURIComponent(
                         message + "\n\n" + name + " · " + from,
                       );
-                    B(link);
+                    setDraft(link);
                     location.href = link;
                   }}
                 >
@@ -404,7 +372,7 @@ function App() {
               </div>
             </section>
           )}
-          <footer>
+          <footer className="wrap">
             © {new Date().getFullYear()} Trần Ngọc An
             <a href="#home">
               {t("Back to top", "Lên đầu trang")} <ArrowUp />
@@ -429,60 +397,32 @@ function App() {
       )}
       <dialog
         ref={dialog}
-        onClose={() => P(null)}
+        aria-labelledby="detail-title"
+        onClose={() => setModal(null)}
         onClick={(e) => {
-          if (e.target === dialog.current) P(null);
+          if (e.target === dialog.current) setModal(null);
         }}
       >
-        {data && (
-          <div className="inner">
+        {modal && (
+          <>
             <button
               className="close"
-              aria-label="Close"
-              onClick={() => P(null)}
+              aria-label={t("Close", "Đóng")}
+              onClick={() => setModal(null)}
             >
               <X />
             </button>
-            {modal.kind === "post" ? (
-              <>
-                <small>{data[0]}</small>
-                <h2>{data[1]}</h2>
-                <p>{data[2]}</p>
-                <p>{data[3]}</p>
-              </>
-            ) : (
-              <>
-                <h2>{data[0]}</h2>
-                <small>{data[1]}</small>
-                <p>{data[2]}</p>
-                <h3>{data[3]}</h3>
-                <p>{data[4]}</p>
-                {modal.i < 2 && (
-                  <p>
-                    {t(
-                      "Solo project with AI assistance.",
-                      "Dự án cá nhân có AI hỗ trợ.",
-                    )}
-                  </p>
-                )}
-                {data[5].map(([label, url]) => (
-                  <a key={url} href={url} target="_blank" rel="noreferrer">
-                    {label} ↗　
-                  </a>
-                ))}
-              </>
-            )}
-          </div>
+            <div className="inner">
+              {modal.kind === "post" ? (
+                <Note posts={posts} i={modal.i} t={t} />
+              ) : (
+                <CaseStudy project={projects[modal.i]} t={t} />
+              )}
+            </div>
+          </>
         )}
       </dialog>
     </div>
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
-const watcher = new IntersectionObserver((entries) => {
-  for (const entry of entries)
-    if (entry.isIntersecting) {
-      watcher.disconnect();
-      import("./ship").then((m) => m.renderShip(entry.target));
-    }
-});

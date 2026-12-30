@@ -23,6 +23,7 @@ await page.screenshot({ path: "/tmp/m.png" });
 await page.locator(".card").first().click();
 await page.waitForSelector("dialog[open]");
 await page.keyboard.press("Escape");
+await page.goto("http://localhost:3000/blog");
 await page.locator(".post").last().click();
 await page.waitForSelector("dialog[open]");
 await page.keyboard.press("Escape");
@@ -39,9 +40,9 @@ for (let lang of ["VI", "EN"]) {
     )
     .join("")}
 <h2>${t("Selected personal projects · AI-assisted", "Dự án cá nhân · có AI hỗ trợ")}</h2>${projects
-    .slice(0, 2)
+    .filter((project) => project.links.length)
     .map(
-      ([name, tech, body, , , links]) =>
+      ({ title: name, tech, body, links }) =>
         `<h3>${name} · ${tech}</h3>${body}<br>${links.map(([label, url]) => `<a href="${url}">${label}</a>`).join(" · ")}`,
     )
     .join("")}

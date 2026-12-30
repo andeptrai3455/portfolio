@@ -26,55 +26,154 @@ export function content(t) {
     ],
   ];
   const projects = [
-    [
-      "Chăm Con",
-      "React · TypeScript · Supabase",
-      t(
-        "My wife and I wanted a shared place to prepare for our baby. I built a mobile web app where we can follow each week of pregnancy, plan checkups and leave voice recordings for each other.",
-        "Hai vợ chồng mình muốn cùng chuẩn bị đón con. Mình làm ứng dụng này để cả hai có thể theo dõi từng tuần thai, sắp xếp lịch khám và lưu lại lời nhắn bằng giọng nói.",
+    {
+      id: "ocean",
+      title: t("Vessel management", "Quản lý tàu"),
+      tag: t(
+        "AvePoint  ·  Enterprise software",
+        "AvePoint  ·  Phần mềm doanh nghiệp",
       ),
-      t("Two phones, one timeline", "Hai điện thoại, một dòng thời gian"),
-      t(
-        "Each device keeps a local copy. When one parent changes a checklist item, Supabase signals the other phone to fetch updates. Edits merge item by item, so writing a note does not overwrite a new appointment. If both edit the same item, the latest change wins.",
-        "Mỗi máy lưu một bản dữ liệu. Khi ba hoặc mẹ đánh dấu một việc đã làm, Supabase báo cho máy kia tải thay đổi. Ứng dụng gộp từng mục nên việc viết lời nhắn không ghi đè lịch khám vừa thêm. Với cùng một mục, thay đổi mới nhất được giữ lại.",
+      tech: "AvePoint  ·  React  ·  SharePoint",
+      intro: t(
+        "I lead a four-person frontend module on a platform built by over 60 people across three locations.",
+        "Mình phụ trách một module với nhóm 4 người trong dự án có hơn 60 thành viên tại Việt Nam và Trung Quốc.",
       ),
-      [
+      body: t(
+        "A vessel can change names during its lifetime. Registration and renaming both involve a name, yet only one starts with an existing vessel. I work on the interfaces that take people through these different workflows.",
+        "Một con tàu có thể đổi tên sau khi đăng ký. Cùng là nhập tên tàu, ở luồng đăng ký người dùng bắt đầu với hồ sơ mới, còn ở luồng đổi tên họ cần biết chính xác mình đang sửa hồ sơ nào. Đó là hai trong số những nghiệp vụ mình làm ở AvePoint.",
+      ),
+      chapters: [
+        [
+          t("From a rule to a screen", "Từ nghiệp vụ đến giao diện"),
+          t(
+            "I work across registration, name changes and promotions. For each flow, I map out what people need to see, what they can edit and how the screen should respond when they save. I build the frontend with React and also pick up small backend tasks.",
+            "Mình làm frontend bằng React cho các luồng đăng ký, đổi tên tàu và quản lý chương trình khuyến mãi. Khi nhận một yêu cầu, mình tách ra những gì người dùng cần thấy, trường nào được sửa và giao diện phản hồi thế nào sau khi lưu. Đôi lúc mình nhận thêm đầu việc nhỏ ở backend để hiểu rõ hơn cách dữ liệu đi qua hệ thống.",
+          ),
+        ],
+        [
+          t("Coordinating the module", "Điều phối nhóm 4 người"),
+          t(
+            "I estimate and divide work, report progress and help new teammates get up to speed. The project spans Da Nang, Hanoi and China. When a change crosses module boundaries, I work with the other teams to resolve technical issues.",
+            "Mình ước lượng thời gian, chia việc, báo cáo tiến độ và hướng dẫn thành viên mới. Dự án có ba nhóm ở Đà Nẵng, Hà Nội và Trung Quốc. Khi một thay đổi liên quan đến nhiều module, mình cùng các nhóm khác tìm nguyên nhân và tháo gỡ vấn đề kỹ thuật.",
+          ),
+        ],
+      ],
+      links: [],
+    },
+    {
+      id: "family",
+      title: "Chăm Con",
+      tag: t("Personal project  ·  Web app", "Dự án cá nhân  ·  Ứng dụng web"),
+      tech: "React · TypeScript · Supabase",
+      intro: t(
+        "A shared space for my wife and me to follow the pregnancy, plan checkups and split daily tasks.",
+        "Ứng dụng mình viết cho hai vợ chồng để cùng theo dõi thai kỳ, chia việc và lưu lại những lời nhắn cho con.",
+      ),
+      body: t(
+        "My wife and I wanted one place to see what was happening each week of the pregnancy. I built a mobile web app where we can follow each week, plan checkups and leave voice recordings for our baby.",
+        "Hai vợ chồng mình muốn cùng biết mỗi tuần thai con phát triển thế nào, lần khám tiếp theo là khi nào và còn việc gì cần chuẩn bị. Mình viết Chăm Con để cả ba lẫn mẹ đều có thể theo dõi ngay trên điện thoại.",
+      ),
+      chapters: [
+        [
+          t("Who is doing what?", "Hôm nay ba làm gì, mẹ làm gì?"),
+          t(
+            "Dad and Mom each have a role and share a checklist. One parent can arrange the next checkup while the other adds a voice note. Both can see which tasks are still open.",
+            "Ba và mẹ có vai trò riêng và cùng cập nhật một danh sách. Chẳng hạn, ba có thể đánh dấu đã đặt lịch khám trong khi mẹ ghi âm lời nhắn cho bé. Mở ứng dụng lên, cả hai đều biết việc nào còn chờ.",
+          ),
+        ],
+        [
+          t("Two phones, one timeline", "Hai điện thoại, một dòng thời gian"),
+          t(
+            "Each device keeps a local copy. Supabase signals the other phone to fetch changes. Updates merge item by item, so writing a note does not overwrite a new appointment. When both people edit the same item, the latest change wins.",
+            "Mỗi máy lưu một bản dữ liệu. Khi có thay đổi, Supabase báo cho máy kia tải cập nhật. Ứng dụng gộp từng mục để lời nhắn mới không ghi đè lịch khám vừa thêm. Nếu cả hai cùng sửa một mục, ứng dụng giữ thay đổi mới nhất.",
+          ),
+        ],
+      ],
+      links: [
         [
           t("Open app · Sign-in required", "Mở ứng dụng · Cần đăng nhập"),
           "https://app-cham-con.vercel.app/#/",
         ],
       ],
-    ],
-    [
-      "Rì Rào & Rạn San Hô",
-      "React · TypeScript · Supabase",
-      t(
-        "Two seaside stays in Tam Tiến each needed a website with its own identity. I built separate frontends and a shared administration portal.",
-        "Hai cơ sở lưu trú ở Tam Tiến cần hai website có bản sắc riêng. Mình xây dựng hai giao diện độc lập và một trang quản trị chung.",
+    },
+    {
+      id: "stays",
+      title: "Rì Rào & Rạn San Hô",
+      tag: t("Personal project  ·  Hospitality", "Dự án cá nhân  ·  Lưu trú"),
+      tech: "React · TypeScript · Supabase",
+      intro: t(
+        "Two seaside stays with distinct websites and a shared dashboard that gives each owner control over their own content.",
+        "Hai website lưu trú ở Tam Tiến dùng chung một trang quản trị. Mỗi chủ nhà tự cập nhật phòng, giá và hình ảnh của cơ sở mình.",
       ),
-      t(
-        "One dashboard, different permissions",
-        "Một trang quản trị, nhiều quyền truy cập",
+      body: t(
+        "Rì Rào Home and Villa Rạn San Hô each need a distinct voice, but the people behind them do much of the same daily work. I built two independent React sites and a single administration portal.",
+        "Rì Rào Home và Villa Rạn San Hô có cách giới thiệu riêng, nhưng công việc hằng ngày của hai chủ nhà khá giống nhau. Mình tách mã nguồn của hai website và gom phần quản trị về một nơi.",
       ),
-      t(
-        "Property owners manage rooms, rates, bookings, photos and services for their own property. A super admin can manage both properties. Changes flow through Supabase to the corresponding public site.",
-        "Mỗi chủ nhà quản lý phòng, giá, đặt chỗ, ảnh và dịch vụ của cơ sở mình. Quản trị viên cấp cao có quyền quản lý cả hai. Dữ liệu được cập nhật qua Supabase tới đúng website.",
-      ),
-      [
+      chapters: [
+        [
+          t("Updating a room", "Khi chủ nhà đổi giá phòng"),
+          t(
+            "Owners edit room details, rates, bookings, photos and services. Supabase connects the admin portal to each public site, so a rate change is a content update that the owner can handle.",
+            "Chủ nhà có thể sửa thông tin phòng, giá, đặt chỗ, hình ảnh và dịch vụ. Dữ liệu từ trang quản trị đi qua Supabase đến website tương ứng. Nhờ vậy, chủ nhà có thể tự thay giá theo mùa mà không cần nhờ mình sửa mã nguồn.",
+          ),
+        ],
+        [
+          t(
+            "One portal, different access",
+            "Một trang quản trị, hai phạm vi truy cập",
+          ),
+          t(
+            "A property owner only has access to their own property. My administrator role lets me work across both. The key check is simple. When I sign in as one owner, can I ever see or change the other property’s data?",
+            "Tài khoản chủ nhà chỉ quản lý cơ sở được phân quyền. Với quyền quản trị cao nhất, mình có thể làm việc trên cả hai. Tình huống quan trọng cần kiểm tra là khi đăng nhập bằng tài khoản Rì Rào, người dùng có thể vô tình xem hoặc sửa dữ liệu của Rạn San Hô hay không.",
+          ),
+        ],
+      ],
+      links: [
         ["Rì Rào Home", "https://homestay-ri-rao.vercel.app/"],
         ["Villa Rạn San Hô", "https://villa-ran-san-ho.vercel.app/"],
       ],
+    },
+  ];
+  const skills = [
+    [
+      "React & TypeScript",
+      t(
+        "My day-to-day focus is React. I break screens into components, keep form state close to the fields and choose a shared store when several views need the same data.",
+        "React là công cụ mình dùng hằng ngày. Mình chia giao diện thành component, giữ trạng thái nhập liệu gần form và dùng store khi nhiều màn hình cần chia sẻ dữ liệu.",
+      ),
+      "React, TypeScript, JavaScript, Redux, Redux Toolkit, Zustand",
     ],
     [
-      t("Vessel management", "Hệ thống quản lý tàu"),
-      "Enterprise · React · AvePoint",
+      t("Design systems & CSS", "Thư viện UI & CSS"),
       t(
-        "I work across several modules, from vessel registration and name changes to promotion management. Three teams collaborate on the same platform.",
-        "Mình tham gia nhiều module, từ đăng ký và đổi tên tàu đến quản lý chương trình khuyến mãi. Ba nhóm cùng phát triển một nền tảng.",
+        "I work from Figma designs and adapt existing UI libraries to the product. A data-heavy enterprise form and a mobile checklist call for different layouts and touch targets.",
+        "Mình triển khai thiết kế từ Figma và tùy chỉnh component có sẵn theo từng sản phẩm. Với form nghiệp vụ mình chú ý cách nhóm trường, còn với ứng dụng trên điện thoại mình ưu tiên vùng chạm và khả năng đọc nhanh.",
       ),
-      t("Owning a module", "Phụ trách một module"),
-      jobs[0][3],
-      [],
+      "Ant Design, Material UI, Fluent UI, SCSS, Tailwind CSS, CSS Modules, Styled Components",
+    ],
+    [
+      t("Microsoft integrations", "Tích hợp Microsoft"),
+      t(
+        "At AvePoint, I work on React interfaces in SharePoint. I’ve also used these tools for integrations and workflows across projects.",
+        "Ở AvePoint, mình làm giao diện React trên SharePoint. Tùy yêu cầu từng dự án, mình đã làm việc với các công cụ tích hợp và tự động hóa trong hệ sinh thái Microsoft.",
+      ),
+      "SharePoint, SPFx, Microsoft Graph, Teams, Power Apps, Power Automate, Azure",
+    ],
+    [
+      t("Data & deployment", "Dữ liệu & triển khai"),
+      t(
+        "I use my own projects to learn how the pieces behind the UI fit together. I’ve used Supabase and Firebase with AI assistance, deployed on Vercel and worked on small tasks in C#.",
+        "Mình học thêm về dữ liệu và phân quyền qua các sản phẩm cá nhân. Mình đã dùng Supabase và Firebase với sự hỗ trợ của AI, triển khai trên Vercel và làm một số đầu việc C# ở mức cơ bản.",
+      ),
+      "Supabase, Firebase, Vercel, C#",
+    ],
+    [
+      t("Working with a team", "Phối hợp nhóm"),
+      t(
+        "I estimate and assign work, support new teammates and communicate progress across Da Nang, Hanoi and China. I also help other modules investigate frontend issues.",
+        "Mình chia yêu cầu thành đầu việc, ước lượng thời gian, phân công và báo cáo tiến độ. Ngoài module của mình, mình cũng hỗ trợ thành viên mới và cùng các nhóm khác xử lý lỗi giao diện.",
+      ),
+      "Git, Jira, Figma, AI tools",
     ],
   ];
   const posts = [
@@ -92,6 +191,10 @@ export function content(t) {
         "Try moving the draft query into the search box and committing it on submit. Compare both versions in React Profiler. For live search, keep the query live and measure the filtering cost separately from rendering the rows.",
         "Thử giữ từ khóa tạm trong ô tìm kiếm và chỉ cập nhật danh sách khi gửi. So sánh hai phiên bản trong React Profiler. Nếu cần tìm tức thì, hãy đo riêng chi phí lọc và chi phí render danh sách.",
       ),
+      t(
+        "Record a baseline in the Profiler. Type three letters, select a commit and inspect the rows. Then try an unrelated state change, such as expanding the search help. If that still renders the list, consider moving the help state down before adding memoization.",
+        "Ghi lại một lượt trong Profiler. Gõ ba ký tự, chọn một lần commit và xem các hàng nào được gọi lại. Sau đó thử một việc không liên quan đến dữ liệu, chẳng hạn mở gợi ý tìm kiếm. Nếu cả danh sách vẫn render, hãy thử đưa state đóng mở gợi ý về đúng component trước khi thêm memo.",
+      ),
     ],
     [
       "Architecture",
@@ -103,6 +206,10 @@ export function content(t) {
       t(
         "Keep domain rules near each workflow. Extract the field once you can describe its behavior without naming either workflow. A useful test is whether a change to registration could surprise the rename screen.",
         "Giữ quy tắc gần từng nghiệp vụ. Tách ô nhập khi có thể mô tả hành vi của nó mà không cần nhắc tên luồng nào. Hãy thử hỏi liệu sửa đăng ký có làm màn đổi tên thay đổi ngoài dự kiến không.",
+      ),
+      t(
+        "Suppose an existing vessel keeps its current name. The rename form might need to disable Save, while registration has no old name to compare. Keep this test with the rename form. The shared input can focus on the label, error and keyboard behavior.",
+        "Giả sử người dùng nhập lại đúng tên cũ. Form đổi tên có thể cần khóa nút Lưu, trong khi form đăng ký không có tên cũ để đối chiếu. Hãy đặt kiểm thử này cạnh form đổi tên. Ô nhập dùng chung chỉ cần lo nhãn, lỗi và thao tác bàn phím.",
       ),
     ],
     [
@@ -116,6 +223,10 @@ export function content(t) {
         "If you already use Redux Toolkit, RTK Query can handle cache invalidation after a booking changes. With either library, subscribe to the smallest useful slice and avoid keeping two editable copies of the same booking.",
         "Nếu đã dùng Redux Toolkit, RTK Query có thể làm mới bộ nhớ đệm sau khi sửa đặt phòng. Với cả hai thư viện, chỉ theo dõi phần dữ liệu cần thiết và tránh duy trì hai bản cùng chỉnh sửa của một đơn.",
       ),
+      t(
+        "Try changing the date range and reloading the page. If teammates should be able to share that filtered view, the URL may be the best place to keep the range. Choosing the owner of the data often answers the library question.",
+        "Thử đổi khoảng ngày rồi tải lại trang. Nếu đồng nghiệp cần gửi cho nhau đúng danh sách đã lọc, hãy đưa khoảng ngày lên URL. Khi biết dữ liệu cần tồn tại bao lâu và ai cần đọc nó, việc chọn thư viện sẽ đơn giản hơn.",
+      ),
     ],
     [
       "UX",
@@ -128,12 +239,20 @@ export function content(t) {
         "Keep the draft visible. Show which values are pending, protect creates with an idempotency key on the server, and check the saved version before retrying an update. Test by going offline in DevTools.",
         "Giữ bản nháp trên màn hình. Đánh dấu giá trị đang chờ, dùng khóa chống trùng phía máy chủ khi tạo mới và kiểm tra phiên bản trước khi cập nhật lại. Thử ngắt mạng bằng DevTools.",
       ),
+      t(
+        "Test the more difficult case too. Let the server save, then drop the response. A useful message here is “We couldn’t confirm your changes.” Fetch the saved record and compare it with the draft before offering another save.",
+        "Thử thêm ca khó hơn. Để máy chủ lưu xong rồi ngắt kết nối trước khi phản hồi về trình duyệt. Lúc này, câu “Chưa thể xác nhận thay đổi” chính xác hơn “Lưu thất bại”. Hãy đọc lại bản đã lưu và so sánh với bản nháp trước khi cho phép gửi lại.",
+      ),
     ],
     [
       "PWA",
       t("Two parents, two devices", "Khi ba mẹ dùng hai thiết bị"),
-      projects[0][2],
-      projects[0][4],
+      projects[1].body,
+      projects[1].chapters[1][1],
+      t(
+        "A useful two-phone test is to go offline on one, change two different tasks and reconnect. Check both phones, then repeat with the same task on both. These tests expose the difference between merging separate records and resolving a conflict.",
+        "Một cách thử với hai máy là ngắt mạng một máy, đánh dấu hai công việc khác nhau rồi kết nối lại. Đối chiếu cả hai màn hình, sau đó làm lại với cùng một công việc. Hai lần thử giúp phân biệt việc gộp các mục riêng với việc giải quyết xung đột trên cùng một mục.",
+      ),
     ],
     [
       "Teamwork",
@@ -146,7 +265,11 @@ export function content(t) {
         "For a name change, list the initial value, permitted edits, confirmation state and cancellation behavior. Ask the next developer to describe their first test. Different answers reveal missing decisions.",
         "Với chức năng đổi tên, ghi rõ giá trị ban đầu, quyền sửa, trạng thái xác nhận và hành vi khi hủy. Hỏi người nhận việc sẽ kiểm thử gì đầu tiên. Khác biệt trong câu trả lời giúp tìm phần còn mơ hồ.",
       ),
+      t(
+        "Write one acceptance check together. Open an existing record, change the name, then cancel. Reopen the record and confirm that the old name is intact. A test like this often prompts a useful conversation about whether to warn before discarding edits.",
+        "Thử viết một tình huống nghiệm thu cùng nhau. Mở hồ sơ đã có, sửa tên rồi bấm Hủy. Mở lại và xác nhận tên cũ vẫn còn. Ngay lúc này nhóm có thể phát hiện một câu hỏi chưa được bàn tới. Khi người dùng bấm Hủy, có cần cảnh báo họ sẽ mất phần vừa sửa không?",
+      ),
     ],
   ];
-  return { jobs, projects, posts };
+  return { jobs, projects, posts, skills };
 }

@@ -49,3 +49,18 @@ Dùng `.env.development.local` khi chạy máy cá nhân hoặc `.env.offline.lo
 ## Kiểm thử
 
 Dùng Chromium hệ thống qua `CHROMIUM_PATH` hoặc cài bằng `npx playwright install chromium`. Chạy `npm test` để kiểm tra bản độc lập khi chặn mạng, WebGL và localStorage. Chạy `npm run test:portrait` cho máy chủ ở cổng 3000. Có thể chỉ định địa chỉ khác bằng biến `TEST_URL` có dấu / ở cuối.
+
+## Bố cục và chuyển động
+
+- Trang chủ tập trung vào ba dự án, kinh nghiệm, nhóm kỹ năng và câu chuyện cá nhân. Chọn một dự án để đọc chi tiết. Khung điện thoại và cửa sổ trình duyệt là minh họa. Ảnh tàu là ảnh tạo cho portfolio, không chứa giao diện hay dữ liệu khách hàng.
+- `work.jsx` hiển thị từng dự án. `motion.js` chuyển vị trí cuộn dọc thành chuyển động ngang, làm dịu chuyển cảnh khi dừng cuộn và cập nhật tiến trình theo từng mục. Cuộn bằng trình duyệt, dùng nút trước/sau hoặc phím ← và → khi đang chọn khu vực dự án. Không chặn thao tác cuộn. Trình xem tàu 3D chỉ tải khi mở dự án AvePoint và giải phóng tài nguyên khi đóng.
+- Khi chiều rộng dưới 900 px, chiều cao dưới 650 px hoặc người xem chọn giảm chuyển động, ba dự án xếp dọc. `career.jsx` chứa dòng thời gian và các nhóm kỹ năng có thể mở rộng. Nhấn biểu tượng cá ở cuối trang để thả cá.
+- `journal.jsx` hiển thị Blog tại `/blog` trong tab mới. Bản HTML ngoại tuyến dùng `#blog` ngay trong cùng tệp để hoạt động cả khi trình duyệt chặn lưu trữ. Tìm theo tiêu đề hoặc chủ đề, có hỗ trợ gõ tiếng Việt không dấu. Nội dung song ngữ trong `data.js`.
+
+### Tham khảo
+
+Các ví dụ trong [3D portfolio](https://github.com/topics/3d-portfolio) gợi ý cách tổ chức tương tác. Phần triển khai dùng CSS sticky, IntersectionObserver và requestAnimationFrame.
+
+- [red1-for-hek/portfolio-website](https://github.com/red1-for-hek/portfolio-website) cho chuyển cảnh dự án theo cuộn và cách chuyển sang bố cục điện thoại.
+- [adrianhajdin/3d-portfolio](https://github.com/adrianhajdin/3d-portfolio) cho dòng thời gian kinh nghiệm.
+- [ladunjexa/reactjs18-3d-portfolio](https://github.com/ladunjexa/reactjs18-3d-portfolio) và [elijah-farrell/Awwwards-Portfolio](https://github.com/elijah-farrell/Awwwards-Portfolio) cho cách tạo chiều sâu và chuyển động khi rê chuột.

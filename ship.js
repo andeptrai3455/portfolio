@@ -86,4 +86,14 @@ export function renderShip(root) {
     boat.rotation.y = 0;
     draw();
   };
+  return () => {
+    resize.disconnect();
+    root.onpointermove = root.onpointerleave = null;
+    boat.children.forEach((mesh) => {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    });
+    renderer.dispose();
+    canvas.remove();
+  };
 }
