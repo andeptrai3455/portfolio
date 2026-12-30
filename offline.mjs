@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 const inline = (name, type) =>
   "data:" + type + ";base64," + fs.readFileSync("public/" + name, "base64");
 const cv = (lang) => {
-  const file = "private/Tran-Ngoc-An-" + lang + ".pdf";
+  const file = "public/cv/Tran-Ngoc-An-" + lang + ".pdf";
   return fs.existsSync(file)
     ? "data:application/pdf;base64," + fs.readFileSync(file, "base64")
     : null;

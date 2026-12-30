@@ -28,13 +28,13 @@ const assets = offline
   : {
       logo: "/an.svg",
       beach: "/beach.jpg",
-      VI: import.meta.env.VITE_CV_VI,
-      EN: import.meta.env.VITE_CV_EN,
+      VI: "/cv/Tran-Ngoc-An-VI.pdf",
+      EN: "/cv/Tran-Ngoc-An-EN.pdf",
     };
 const anchor = offline ? "#" : "/#";
-const email = import.meta.env.VITE_CONTACT_EMAIL;
-const facebook = import.meta.env.VITE_FACEBOOK_URL;
-const zalo = import.meta.env.VITE_ZALO_URL;
+const email = "antran.tk4@gmail.com";
+const facebook = "https://www.facebook.com/tranngoc.an.39904";
+const zalo = "https://zalo.me/0386187022";
 function Clock() {
   const [time, set] = useState(new Date());
   useEffect(() => {
@@ -298,11 +298,12 @@ function App() {
           </div>
           <Brands />
           <Showcase
-            {...{ t, projects, slide }}
+            t={t} projects={projects.filter(project=>project.id!=="ocean")} slide={slide}
             beach={assets.beach}
-            open={(i) => setModal({ i })}
+            open={(i) => setModal({ i: i+1 })}
           />
           <Career {...{ t, jobs, skills, swim }} />
+          <section className="wrap resume" id="resume" data-section data-reveal><h2>{t("Your next teammate","Đồng đội tiếp theo của bạn")}<span>.</span></h2><p>{t("Explore my experience in a concise résumé.","Xem kinh nghiệm và công việc mình đã thực hiện trong CV.")}</p><div className="actions">{["VI","EN"].map(lang=><React.Fragment key={lang}><a className="cta" href={assets[lang]} target="_blank" rel="noopener">{t("View CV","Xem CV")} {lang} ↗</a><a className="outline" download href={assets[lang]}>{t("Download","Tải xuống")} {lang} ↓</a></React.Fragment>)}</div></section>
           {email && (
             <section className="wrap" id="contact" data-section data-reveal>
               <h2>

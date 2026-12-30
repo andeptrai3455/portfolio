@@ -163,7 +163,7 @@ export function Showcase({ t, projects, beach, slide, open }) {
       <div className="stage">
         <div className="stage-head" data-reveal>
           <h2 id="work-title">
-            {t("Selected work", "Dự án tiêu biểu")}
+            {t("Personal projects", "Dự án cá nhân")}
             <span>.</span>
           </h2>
           <div className="stepper">

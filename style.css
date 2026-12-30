@@ -1644,3 +1644,6 @@ dialog {
     overflow-x: auto;
   }
 }
+.resume{padding-block:90px;text-align:center}.resume .actions{justify-content:center;flex-wrap:wrap}.company-project{margin-top:22px}.company-project summary{font-size:18px;line-height:1.5}.company-project p{padding-bottom:20px}
+@media(hover:hover){.accordion details:hover{border-color:var(--blue)}.numbers>div{transition:transform .3s}.numbers>div:hover{transform:translateY(-7px)}.timeline article:hover h3{color:var(--blue)}}
+#contact{background:var(--soft);border-radius:32px;padding-inline:5%;margin-bottom:64px}
