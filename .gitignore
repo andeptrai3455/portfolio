@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+
+.vercel/
+.env.*
+private/
+portrait/render/expressions.png
