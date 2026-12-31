@@ -1,25 +1,16 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon, faSun, faArrowDown, faArrowUpRightFromSquare, faDownload, faBriefcase, faBars, faXmark, faArrowUp, faFish, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Moon,
-  Sun,
-  ArrowDown,
-  ArrowUpRight,
-  Download,
-  BriefcaseBusiness,
-  Menu,
-  X,
-  ArrowUp,
-  Fish,
-  Globe,
-} from "lucide-react";
+
 import "@fontsource-variable/inter";
 import "@fontsource/caveat/latin-500.css";
 import "./style.css";
 import "./coast.css";
 import { usePageMotion } from "./motion";
-import { Showcase, CaseStudy, FloatingSkills } from "./work";
+import { Showcase, CaseStudy } from "./work";
 import { Career, Skills } from "./career";
+import { About } from "./about";
 import { Journal, Note } from "./journal";
 import { content } from "./data";
 import { Portrait } from "./portrait/Portrait";
@@ -82,6 +73,7 @@ function App() {
     { jobs, projects, posts, skills } = content(t);
   const nav = {
     home: t("Home", "Trang chủ"),
+    "about-me": t("About me", "Về mình"),
     about: t("Experience", "Kinh nghiệm"),
     work: t("Projects", "Dự án"),
     skills: t("Skills", "Kỹ năng"),
@@ -176,7 +168,7 @@ function App() {
               rel="noopener"
               onClick={() => setMenu(false)}
             >
-              Blog{page !== "blog" && !offline && <ArrowUpRight />}
+              Blog{page !== "blog" && !offline && <FontAwesomeIcon icon={faArrowUpRightFromSquare} />}
             </a>
           </nav>
           <div className="tools">
@@ -204,7 +196,7 @@ function App() {
                 preference("theme", dark ? "light" : "dark");
               }}
             >
-              {dark ? <Sun /> : <Moon />}
+              {dark ? <FontAwesomeIcon icon={faSun} /> : <FontAwesomeIcon icon={faMoon} />}
             </button>
             <button
               className="lang"
@@ -214,7 +206,7 @@ function App() {
                 preference("lang", vi ? "en" : "vi");
               }}
             >
-              <Globe size={17} />
+              <FontAwesomeIcon icon={faGlobe} />
               {vi ? "VI" : "EN"}
             </button>
             <button
@@ -223,7 +215,7 @@ function App() {
               aria-expanded={menu}
               onClick={() => setMenu(!menu)}
             >
-              {menu ? <X /> : <Menu />}
+              {menu ? <FontAwesomeIcon icon={faXmark} /> : <FontAwesomeIcon icon={faBars} />}
             </button>
           </div>
         </div>
@@ -267,7 +259,7 @@ function App() {
                 </p>
                 <div className="actions">
                   <a className="cta" href="#about">
-                    {t("Experience", "Kinh nghiệm")} <ArrowDown />
+                    {t("Experience", "Kinh nghiệm")} <FontAwesomeIcon icon={faArrowDown} />
                   </a>
                   {assets[language] ? (
                     <a
@@ -276,18 +268,17 @@ function App() {
                       href={assets[language]}
                     >
                       {t("Download CV", "Tải CV")}
-                      <Download />
+                      <FontAwesomeIcon icon={faDownload} />
                     </a>
                   ) : (
                     <a className="outline" href="#about">
                       {t("Experience", "Kinh nghiệm")}
-                      <BriefcaseBusiness />
+                      <FontAwesomeIcon icon={faBriefcase} />
                     </a>
                   )}
                 </div>
               </div>
               <div className="portrait">
-                <FloatingSkills />
                 <Portrait vi={vi} />
                 <div className="signature">
                   Lionel Tran
@@ -301,6 +292,7 @@ function App() {
               </div>
             </div>
           </div>
+          <About t={t} />
           <Career t={t} jobs={jobs} open={() => setModal({ i: 0 })} />
           <Showcase
             t={t}
@@ -336,10 +328,10 @@ function App() {
                     }
                   }}
                 >
-                  {lang === "VI" ? "Tiếng Việt" : "English"} <ArrowUpRight />
+                  {lang === "VI" ? "Tiếng Việt" : "English"} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </a>
                 <a href={assets[lang]} download={`Tran-Ngoc-An-${lang}.pdf`}>
-                  {t("Download PDF", "Tải PDF")} <Download />
+                  {t("Download PDF", "Tải PDF")} <FontAwesomeIcon icon={faDownload} />
                 </a>
               </div>
             ))}
@@ -404,7 +396,7 @@ function App() {
                   />
                   <button className="cta">
                     {t("Open email draft", "Mở thư nháp")}
-                    <ArrowUpRight />
+                    <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                   </button>
                   {draft && (
                     <p>
@@ -422,7 +414,7 @@ function App() {
           <footer className="wrap">
             © {new Date().getFullYear()} Trần Ngọc An
             <a href="#home">
-              {t("Back to top", "Lên đầu trang")} <ArrowUp />
+              {t("Back to top", "Lên đầu trang")} <FontAwesomeIcon icon={faArrowUp} />
             </a>
           </footer>
         </main>
@@ -430,7 +422,7 @@ function App() {
       {fish && (
         <div className="fish">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <Fish
+            <FontAwesomeIcon icon={faFish}
               key={i}
               style={{
                 top: 14 * i + 9 + "%",
@@ -457,7 +449,7 @@ function App() {
               aria-label={t("Close", "Đóng")}
               onClick={() => setModal(null)}
             >
-              <X />
+              <FontAwesomeIcon icon={faXmark} />
             </button>
             <div className="inner">
               {modal.kind === "post" ? (

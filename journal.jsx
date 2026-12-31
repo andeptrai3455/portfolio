@@ -1,5 +1,7 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpRightFromSquare, faArrowLeft, faMagnifyingGlass, faXmark } from "@fortawesome/free-solid-svg-icons";
 import React, { useState } from "react";
-import { ArrowUpRight, ArrowLeft, Search, X } from "lucide-react";
+
 
 export function Journal({ t, posts, open, home }) {
   const [search, setSearch] = useState("");
@@ -17,7 +19,7 @@ export function Journal({ t, posts, open, home }) {
   return (
     <main className="wrap journal" id="blog">
       <a className="back" href={home}>
-        <ArrowLeft />
+        <FontAwesomeIcon icon={faArrowLeft} />
         {t("Back to portfolio", "Về portfolio")}
       </a>
       <h1>
@@ -31,7 +33,7 @@ export function Journal({ t, posts, open, home }) {
           )}
         </p>
         <label>
-          <Search />
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
           <input
             type="search"
             aria-label={t("Find an article", "Tìm bài viết")}
@@ -45,7 +47,7 @@ export function Journal({ t, posts, open, home }) {
         <button key={i} className="post" onClick={() => open(i)}>
           <small>{tag}</small>
           <strong>{title}</strong>
-          <ArrowUpRight />
+          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
         </button>
       ))}
       {!filtered.length && (
@@ -53,7 +55,7 @@ export function Journal({ t, posts, open, home }) {
           {t("No matches.", "Không có bài phù hợp.")}{" "}
           <button className="back" onClick={() => setSearch("")}>
             {t("Clear search", "Xóa tìm kiếm")}
-            <X />
+            <FontAwesomeIcon icon={faXmark} />
           </button>
         </p>
       )}

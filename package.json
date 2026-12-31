@@ -20,6 +20,8 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource/caveat": "^6.0.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
     "lucide-react": "^1.97.0",
     "playwright": "^1.66.1",
     "react": "^19.3.1",

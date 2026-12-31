@@ -1,87 +1,43 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpRightFromSquare, faArrowLeft, faArrowRight, faShip, faHeart, faCheck, faBatteryFull, faWifi, faSignal, faCalendarDays, faBaby, faMicrophone, faLock } from "@fortawesome/free-solid-svg-icons";
 import React, { useEffect, useRef } from "react";
-import {
-  ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
-  Ship,
-  Heart,
-  Check,
-  BatteryFull,
-  Wifi,
-  Signal,
-  CalendarDays,
-  Baby,
-  Mic,
-  LockKeyhole,
-} from "lucide-react";
-import { siReact, siTypescript, siRedux, siTailwindcss } from "simple-icons";
+
 import ocean from "./assets/ocean.webp";
 import rirao from "./assets/rirao.jpg";
 import { scrollToSlide } from "./motion";
 
-export function FloatingSkills() {
-  return (
-    <div className="floating-skills">
-      {[siReact, siTypescript, siRedux, siTailwindcss].map((icon, i) => (
-        <a
-          className={"orbit orbit-" + i}
-          key={icon.title}
-          style={{
-            "--brand": ["#00aeda", "#3178c6", "#764abc", "#00b8d9"][i],
-            "--delay": i * -1.35 + "s",
-          }}
-          aria-label={icon.title}
-          href="#skills"
-          onClick={(e) => {
-            e.preventDefault();
-            const group =
-              document.querySelectorAll("#skills details")[i === 3 ? 1 : 0];
-            group.open = true;
-            group.querySelector("summary").focus({ preventScroll: true });
-            group.scrollIntoView({ block: "center" });
-          }}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path d={icon.path} />
-          </svg>
-          <span>{icon.title}</span>
-        </a>
-      ))}
-    </div>
-  );
-}
 function Phone({ t }) {
   return (
     <div className="phone" aria-hidden="true">
       <div className="status">
         9:41 <i />
-        <Signal />
-        <Wifi />
-        <BatteryFull />
+        <FontAwesomeIcon icon={faSignal} />
+        <FontAwesomeIcon icon={faWifi} />
+        <FontAwesomeIcon icon={faBatteryFull} />
       </div>
       <strong>
-        <Heart fill="currentColor" />
+        <FontAwesomeIcon icon={faHeart} fill="currentColor" />
         Chăm Con
       </strong>
       <div className="week">
         <span>{t("Week 24", "Tuần thứ 24")}</span>
         <small>{t("Our little one", "Bé yêu của mình")}</small>
         <div>
-          <Baby />
+          <FontAwesomeIcon icon={faBaby} />
         </div>
       </div>
       <b>{t("Today", "Hôm nay")}</b>
       {[
-        [CalendarDays, t("Book a checkup", "Đặt lịch khám"), t("Dad", "Ba")],
-        [Mic, t("Record a message", "Lời nhắn cho bé"), t("Mom", "Mẹ")],
+        [faCalendarDays, t("Book a checkup", "Đặt lịch khám"), t("Dad", "Ba")],
+        [faMicrophone, t("Record a message", "Lời nhắn cho bé"), t("Mom", "Mẹ")],
       ].map(([Icon, title, who]) => (
         <div className="task" key={title}>
-          <Icon />
+          <FontAwesomeIcon icon={Icon} />
           <span>
             {title}
             <small>{who}</small>
           </span>
-          <Check />
+          <FontAwesomeIcon icon={faCheck} />
         </div>
       ))}
     </div>
@@ -96,7 +52,7 @@ function Browser({ beach, title }) {
         <i />
         <i />
         <span>
-          <LockKeyhole /> {title}
+          <FontAwesomeIcon icon={faLock} /> {title}
         </span>
       </div>
       <img alt="" loading="lazy" src={beach} />
@@ -152,14 +108,14 @@ export function Showcase({ t, projects, beach, slide, open }) {
               aria-disabled={slide === 0}
               onClick={() => next(-1)}
             >
-              <ArrowLeft />
+              <FontAwesomeIcon icon={faArrowLeft} />
             </button>
             <button
               aria-label={t("Next project", "Dự án sau")}
               aria-disabled={slide === projects.length - 1}
               onClick={() => next(1)}
             >
-              <ArrowRight />
+              <FontAwesomeIcon icon={faArrowRight} />
             </button>
           </div>
         </div>
@@ -180,7 +136,7 @@ export function Showcase({ t, projects, beach, slide, open }) {
                   <strong>{title}</strong>
                   <span className="summary">{intro}</span>
                   <span className="more">
-                    {t("View project", "Xem chi tiết")} <ArrowUpRight />
+                    {t("View project", "Xem chi tiết")} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                   </span>
                 </span>
                 {id !== "ocean" && (
@@ -218,7 +174,7 @@ function Model() {
   }, []);
   return (
     <div className="model" ref={ref} aria-hidden="true">
-      <Ship />
+      <FontAwesomeIcon icon={faShip} />
     </div>
   );
 }
@@ -248,7 +204,7 @@ export function CaseStudy({ project, t }) {
             {links.map(([label, url]) => (
               <a key={url} href={url} target="_blank" rel="noreferrer">
                 {label}
-                <ArrowUpRight />
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             ))}
           </div>

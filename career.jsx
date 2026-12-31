@@ -1,8 +1,44 @@
+import { siReact, siTypescript, siJavascript, siRedux, siAntdesign, siMui, siSass, siTailwindcss, siCssmodules, siStyledcomponents, siSupabase, siFirebase, siVercel, siGit, siJira, siFigma } from "simple-icons";
+import { faCode, faDiagramProject, faWandMagicSparkles } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFish, faPlus, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import React from "react";
-import { Fish, Plus } from "lucide-react";
 
-import { ArrowUpRight } from "lucide-react";
+
+
 import ocean from "./assets/ocean.webp";
+const brandIcons = {
+  "React": siReact,
+  "TypeScript": siTypescript,
+  "JavaScript": siJavascript,
+  "Redux": siRedux,
+  "Redux Toolkit": siRedux,
+  "Ant Design": siAntdesign,
+  "Material UI": siMui,
+  "SCSS": siSass,
+  "Tailwind CSS": siTailwindcss,
+  "CSS Modules": siCssmodules,
+  "Styled Components": siStyledcomponents,
+  "Supabase": siSupabase,
+  "Firebase": siFirebase,
+  "Vercel": siVercel,
+  "Git": siGit,
+  "Jira": siJira,
+  "Figma": siFigma,
+};
+
+function SkillIcon({ tag, group }) {
+  const brand = brandIcons[tag];
+  if (!brand) {
+    const icon = tag === "AI tools" ? faWandMagicSparkles : group === 2 ? faDiagramProject : faCode;
+    return <FontAwesomeIcon icon={icon} aria-hidden="true" />;
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ "--skill-color": "#" + brand.hex }}>
+      <path d={brand.path} />
+    </svg>
+  );
+}
 export function Career({ t, jobs, open }) {
   const bullets = [
     [
@@ -45,7 +81,7 @@ export function Career({ t, jobs, open }) {
               <small>AvePoint · 06/2025 – {t("Present", "Nay")}</small>
               <strong>{t("Vessel management", "Quản lý tàu")}</strong>
               <span>
-                {t("Explore the project", "Khám phá dự án")} <ArrowUpRight />
+                {t("Explore the project", "Khám phá dự án")} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </span>
             </button>
             <div className="numbers" data-reveal>
@@ -98,16 +134,16 @@ export function Skills({ t, skills, swim }) {
         </div>
         <div className="accordion">
           {skills.map(([name, description, tags], i) => (
-            <details key={i} open={i === 0} data-reveal>
+            <details key={i} open data-reveal>
               <summary>
                 {name}
-                <Plus />
+                <FontAwesomeIcon icon={faPlus} />
               </summary>
               <div>
                 <p>{description}</p>
                 <ul>
                   {tags.split(", ").map((tag) => (
-                    <li key={tag}>{tag}</li>
+                    <li key={tag}><SkillIcon tag={tag} group={i} />{tag}</li>
                   ))}
                 </ul>
               </div>
@@ -118,7 +154,7 @@ export function Skills({ t, skills, swim }) {
       <aside className="personal">
         <div className="wrap" data-reveal>
           <button aria-label={t("Send fish swimming", "Thả cá")} onClick={swim}>
-            <Fish />
+            <FontAwesomeIcon icon={faFish} />
           </button>
           <h2>
             {t("Away from the keyboard", "Ngoài giờ làm")}
