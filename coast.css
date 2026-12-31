@@ -460,3 +460,51 @@
   .particle-portrait canvas[data-ready] { opacity: 0; pointer-events: none; }
   .particle-portrait figcaption { display: none; }
 }
+
+.opening-story {
+  isolation: isolate;
+  position: relative;
+}
+.story-depth {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 850px;
+}
+.story-depth > div {
+  position: absolute;
+  inset: 10% -12% 0;
+  background: url("./assets/coast.webp") center bottom / 100% auto no-repeat;
+  opacity: .32;
+  transform: translate3d(0, calc(28px + var(--story-progress, 0) * -85px), -90px)
+    scale(1.12) rotateX(calc(var(--story-progress, 0) * 8deg));
+}
+.opening-story #about {
+  background: transparent;
+}
+.dark .story-depth > div {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: .16;
+}
+.about-me {
+  min-height: 80svh;
+}
+.particle-portrait {
+  perspective: 1000px;
+}
+.particle-portrait > div {
+  background: #320a14;
+  transform: rotateY(calc((.5 - var(--about-crossing, .5)) * 10deg))
+    translateY(calc((.5 - var(--about-crossing, .5)) * 38px));
+}
+.particle-portrait canvas[data-ready] {
+  background: #320a14;
+}
+@media (prefers-reduced-motion: reduce), (max-width: 740px) {
+  .story-depth > div,
+  .particle-portrait > div { transform: none; }
+}

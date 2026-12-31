@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import portrait from "./portrait/frames/153.webp";
+import portrait from "./assets/an-red.webp";
 
 export function About({ t }) {
   const canvas = useRef(null);
@@ -16,18 +16,23 @@ export function About({ t }) {
     let points = [];
     let frame = 0;
     let visible = false;
+    let assembly = 0;
     function draw() {
       frame = 0;
       if (!visible || motion.matches || !points.length) return;
       surface.dataset.ready = "";
+      const rect = surface.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (innerHeight * 0.94 - rect.top) / Math.min(rect.height * 0.63, innerHeight * 0.48)));
+      assembly += (progress - assembly) * 0.12;
+      const scatter = (1 - assembly) ** 2;
       ctx.clearRect(0, 0, width, height);
       for (const point of points) {
         const dx = point.x - pointer.x;
         const dy = point.y - pointer.y;
         const distance = Math.hypot(dx, dy);
         const push = Math.max(0, 1 - distance / 48) * 31;
-        point.a += (point.x + dx / Math.max(distance, 1) * push - point.a) * 0.15;
-        point.b += (point.y + dy / Math.max(distance, 1) * push - point.b) * 0.15;
+        point.a += (point.x + point.offsetX * scatter + dx / Math.max(distance, 1) * push - point.a) * 0.15;
+        point.b += (point.y + point.offsetY * scatter + dy / Math.max(distance, 1) * push - point.b) * 0.15;
         ctx.fillStyle = point.color;
         ctx.fillRect(point.a, point.b, 2.5, 2.5);
       }
@@ -49,8 +54,9 @@ export function About({ t }) {
           const i = (y * width + x) * 4;
           if (data[i + 3] < 160) continue;
           points.push({
-            x, y, a: width / 2 + (Math.random() - 0.5) * width,
-            b: height / 2 + (Math.random() - 0.5) * height,
+            x, y, a: x, b: y,
+            offsetX: (Math.random() - 0.5) * width * 1.15,
+            offsetY: (Math.random() - 0.5) * height * 1.15,
             color: `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`,
           });
         }

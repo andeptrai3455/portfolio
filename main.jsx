@@ -239,6 +239,8 @@ function App() {
         </main>
       ) : (
         <main>
+          <div className="opening-story">
+            <div className="story-depth" aria-hidden="true"><div /></div>
           <div className="coast" id="home" data-section>
             <div className="hero wrap">
               <div className="intro">
@@ -294,6 +296,7 @@ function App() {
           </div>
           <About t={t} />
           <Career t={t} jobs={jobs} open={() => setModal({ i: 0 })} />
+          </div>
           <Showcase
             t={t}
             projects={projects.filter((project) => project.id !== "ocean")}

@@ -115,6 +115,8 @@ export function usePageMotion(page, lang, setSection, setSlide) {
     const work = document.querySelector("#work");
     const hero = document.querySelector("#home");
 
+    const story = document.querySelector(".opening-story");
+    const about = document.querySelector("#about-me");
     const timeline = document.querySelector(".timeline");
     const projects = work && projectMotion(work, setSlide);
     const reveal = new IntersectionObserver(
@@ -155,6 +157,12 @@ export function usePageMotion(page, lang, setSection, setSlide) {
       setSection(current);
       const movement = reduced.matches ? 0 : clamp(y / hero.offsetHeight);
       hero.style.setProperty("--lift", movement);
+      if (story && about) {
+        const storyRect = story.getBoundingClientRect();
+        const aboutRect = about.getBoundingClientRect();
+        story.style.setProperty("--story-progress", reduced.matches ? 0 : clamp(-storyRect.top / Math.max(1, storyRect.height - height)));
+        about.style.setProperty("--about-crossing", reduced.matches ? 0.5 : clamp((height - aboutRect.top) / (height + aboutRect.height)));
+      }
       projects.update(y);
       const rect = timeline.getBoundingClientRect();
       const track = reduced.matches
