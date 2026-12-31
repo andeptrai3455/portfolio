@@ -497,14 +497,21 @@
   perspective: 1000px;
 }
 .particle-portrait > div {
-  background: #320a14;
+  background: transparent;
   transform: rotateY(calc((.5 - var(--about-crossing, .5)) * 10deg))
     translateY(calc((.5 - var(--about-crossing, .5)) * 38px));
 }
 .particle-portrait canvas[data-ready] {
-  background: #320a14;
+  background: transparent;
 }
 @media (prefers-reduced-motion: reduce), (max-width: 740px) {
   .story-depth > div,
   .particle-portrait > div { transform: none; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-story .coast .portrait {
+    opacity: calc(1 - var(--lift, 0) * .55);
+  }
 }

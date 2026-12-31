@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import portrait from "./assets/an-red.webp";
+import portrait from "./portrait/frames/000.webp";
 
 export function About({ t }) {
   const canvas = useRef(null);
@@ -16,23 +16,33 @@ export function About({ t }) {
     let points = [];
     let frame = 0;
     let visible = false;
-    let assembly = 0;
-    function draw() {
+    let dispersion = 1;
+    let exit = 0;
+    const clamp = (n) => Math.max(0, Math.min(1, n));
+    const ease = (n) => {
+      const t = clamp(n);
+      return t * t * (3 - 2 * t);
+    };
+    function draw(now = performance.now()) {
       frame = 0;
       if (!visible || motion.matches || !points.length) return;
       surface.dataset.ready = "";
       const rect = surface.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (innerHeight * 0.94 - rect.top) / Math.min(rect.height * 0.63, innerHeight * 0.48)));
-      assembly += (progress - assembly) * 0.12;
-      const scatter = (1 - assembly) ** 2;
+      const entry = ease((innerHeight * 0.96 - rect.top) / Math.min(rect.height * 0.66, innerHeight * 0.49));
+      const departure = ease((innerHeight * 0.35 - rect.bottom) / (innerHeight * 0.32));
+      exit += (departure - exit) * 0.15;
+      dispersion += (Math.max(1 - entry, exit) - dispersion) * 0.15;
+      const scatter = dispersion ** 1.35;
+      ctx.globalAlpha = (0.4 + entry * 0.6) * (1 - exit);
+      const time = now / 1000;
       ctx.clearRect(0, 0, width, height);
       for (const point of points) {
         const dx = point.x - pointer.x;
         const dy = point.y - pointer.y;
         const distance = Math.hypot(dx, dy);
         const push = Math.max(0, 1 - distance / 48) * 31;
-        point.a += (point.x + point.offsetX * scatter + dx / Math.max(distance, 1) * push - point.a) * 0.15;
-        point.b += (point.y + point.offsetY * scatter + dy / Math.max(distance, 1) * push - point.b) * 0.15;
+        point.a += (point.x + point.offsetX * scatter + Math.sin(time * 1.65 + point.phase) * 1.5 + dx / Math.max(distance, 1) * push - point.a) * 0.15;
+        point.b += (point.y + point.offsetY * scatter + Math.cos(time * 1.25 + point.phase) * 1.7 - exit * 54 + dy / Math.max(distance, 1) * push - point.b) * 0.15;
         ctx.fillStyle = point.color;
         ctx.fillRect(point.a, point.b, 2.5, 2.5);
       }
@@ -46,6 +56,7 @@ export function About({ t }) {
       const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
       const w = image.naturalWidth * scale;
       const h = image.naturalHeight * scale;
+      ctx.globalAlpha = 1;
       ctx.drawImage(image, (width - w) / 2, height - h, w, h);
       const { data } = ctx.getImageData(0, 0, width, height);
       points = [];
@@ -55,6 +66,7 @@ export function About({ t }) {
           if (data[i + 3] < 160) continue;
           points.push({
             x, y, a: x, b: y,
+            phase: x * 0.021 + y * 0.027,
             offsetX: (Math.random() - 0.5) * width * 1.15,
             offsetY: (Math.random() - 0.5) * height * 1.15,
             color: `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`,
@@ -74,6 +86,11 @@ export function About({ t }) {
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (!visible) {
+        // Prepare the correct end state before the next scroll into view.
+        exit = entry.boundingClientRect.bottom <= 0 ? 1 : 0;
+        dispersion = 1;
+      }
       update();
     });
     observer.observe(surface);
