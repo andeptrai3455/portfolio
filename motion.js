@@ -114,7 +114,7 @@ export function usePageMotion(page, lang, setSection, setSlide) {
     );
     const work = document.querySelector("#work");
     const hero = document.querySelector("#home");
-    const tape = document.querySelector(".brands");
+
     const timeline = document.querySelector(".timeline");
     const projects = work && projectMotion(work, setSlide);
     const reveal = new IntersectionObserver(
@@ -155,11 +155,6 @@ export function usePageMotion(page, lang, setSection, setSlide) {
       setSection(current);
       const movement = reduced.matches ? 0 : clamp(y / hero.offsetHeight);
       hero.style.setProperty("--lift", movement);
-      tape.style.setProperty(
-        "--shift",
-        reduced.matches ? "0px" : -clamp(y, height * 2) * 0.16 + "px",
-      );
-
       projects.update(y);
       const rect = timeline.getBoundingClientRect();
       const track = reduced.matches

@@ -16,9 +16,10 @@ import {
 import "@fontsource-variable/inter";
 import "@fontsource/caveat/latin-500.css";
 import "./style.css";
+import "./coast.css";
 import { usePageMotion } from "./motion";
-import { Brands, Showcase, CaseStudy, FloatingSkills } from "./work";
-import { Career } from "./career";
+import { Showcase, CaseStudy, FloatingSkills } from "./work";
+import { Career, Skills } from "./career";
 import { Journal, Note } from "./journal";
 import { content } from "./data";
 import { Portrait } from "./portrait/Portrait";
@@ -81,8 +82,8 @@ function App() {
     { jobs, projects, posts, skills } = content(t);
   const nav = {
     home: t("Home", "Trang chủ"),
-    work: t("Work", "Dự án"),
     about: t("Experience", "Kinh nghiệm"),
+    work: t("Projects", "Dự án"),
     skills: t("Skills", "Kỹ năng"),
     ...(email ? { contact: t("Contact", "Liên hệ") } : {}),
   };
@@ -246,58 +247,61 @@ function App() {
         </main>
       ) : (
         <main>
-          <div className="hero wrap" id="home" data-section>
-            <div className="intro">
-              <div className="location">
-                <i />
-                {t("Da Nang, Vietnam", "Đà Nẵng, Việt Nam")} <b>/</b> <Clock />
-              </div>
-              <h1>
-                Trần Ngọc An<span>.</span>
-              </h1>
-              <h2>Software Developer</h2>
-              <p>
-                {t(
-                  "I build frontends with React at AvePoint, where I coordinate a team of four. At home, I built an app to help my wife and me care for our baby.",
-                  "Mình làm frontend với React tại AvePoint và phụ trách nhóm 4 người. Ở nhà, mình viết ứng dụng để hai vợ chồng cùng chăm con.",
-                )}
-              </p>
-              <div className="actions">
-                <a className="cta" href="#work">
-                  {t("View work", "Xem dự án")} <ArrowDown />
-                </a>
-                {assets[language] ? (
-                  <a
-                    className="outline"
-                    download={`Tran-Ngoc-An-${language}.pdf`}
-                    href={assets[language]}
-                  >
-                    {t("Download CV", "Tải CV")}
-                    <Download />
+          <div className="coast" id="home" data-section>
+            <div className="hero wrap">
+              <div className="intro">
+                <div className="location">
+                  <i />
+                  {t("Da Nang, Vietnam", "Đà Nẵng, Việt Nam")} <b>/</b>{" "}
+                  <Clock />
+                </div>
+                <h1>
+                  Trần Ngọc An<span>.</span>
+                </h1>
+                <h2>Software Developer</h2>
+                <p>
+                  {t(
+                    "I build React interfaces at AvePoint and coordinate a team of four on a vessel management platform.",
+                    "Mình phát triển giao diện với React tại AvePoint và phụ trách nhóm 4 người trong dự án quản lý tàu.",
+                  )}
+                </p>
+                <div className="actions">
+                  <a className="cta" href="#about">
+                    {t("Experience", "Kinh nghiệm")} <ArrowDown />
                   </a>
-                ) : (
-                  <a className="outline" href="#about">
-                    {t("Experience", "Kinh nghiệm")}
-                    <BriefcaseBusiness />
-                  </a>
-                )}
+                  {assets[language] ? (
+                    <a
+                      className="outline"
+                      download={`Tran-Ngoc-An-${language}.pdf`}
+                      href={assets[language]}
+                    >
+                      {t("Download CV", "Tải CV")}
+                      <Download />
+                    </a>
+                  ) : (
+                    <a className="outline" href="#about">
+                      {t("Experience", "Kinh nghiệm")}
+                      <BriefcaseBusiness />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-            <div className="portrait">
-              <FloatingSkills />
-              <Portrait vi={vi} />
-              <div className="signature">
-                Lionel Tran
-                <svg viewBox="0 0 90 58" fill="none" aria-hidden="true">
-                  <path
-                    pathLength="1"
-                    d="M83 3C81 28 54 33 54 19C54 6 81 21 62 39C49 51 23 49 5 37M20 35L4 37L12 51"
-                  />
-                </svg>
+              <div className="portrait">
+                <FloatingSkills />
+                <Portrait vi={vi} />
+                <div className="signature">
+                  Lionel Tran
+                  <svg viewBox="0 0 90 58" fill="none" aria-hidden="true">
+                    <path
+                      pathLength="1"
+                      d="M83 3C81 28 54 33 54 19C54 6 81 21 62 39C49 51 23 49 5 37M20 35L4 37L12 51"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
-          <Brands />
+          <Career t={t} jobs={jobs} open={() => setModal({ i: 0 })} />
           <Showcase
             t={t}
             projects={projects.filter((project) => project.id !== "ocean")}
@@ -305,44 +309,55 @@ function App() {
             beach={assets.beach}
             open={(i) => setModal({ i: i + 1 })}
           />
-          <Career {...{ t, jobs, skills, swim }} />
-          <section className="wrap resume" id="resume" data-section data-reveal>
+          <Skills {...{ t, skills, swim }} />
+          <section className="wrap resume" id="resume" data-reveal>
             <h2>
-              {t("Your next teammate", "Đồng đội tiếp theo của bạn")}
+              {t("Résumé", "Hồ sơ ứng tuyển")}
               <span>.</span>
             </h2>
-            <p>
-              {t(
-                "Explore my experience in a concise résumé.",
-                "Xem kinh nghiệm và công việc mình đã thực hiện trong CV.",
-              )}
-            </p>
-            <div className="actions">
-              {["VI", "EN"].map((lang) => (
-                <React.Fragment key={lang}>
-                  <a
-                    className="cta"
-                    href={assets[lang]}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    {t("View CV", "Xem CV")} {lang} ↗
-                  </a>
-                  <a className="outline" download href={assets[lang]}>
-                    {t("Download", "Tải xuống")} {lang} ↓
-                  </a>
-                </React.Fragment>
-              ))}
-            </div>
+            {["VI", "EN"].map((lang) => (
+              <div className="document" key={lang}>
+                <a
+                  href={assets[lang]}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={(event) => {
+                    if (offline) {
+                      event.preventDefault();
+                      const bytes = Uint8Array.from(
+                        atob(assets[lang].split(",")[1]),
+                        (c) => c.charCodeAt(0),
+                      );
+                      const url = URL.createObjectURL(
+                        new Blob([bytes], { type: "application/pdf" }),
+                      );
+                      window.open(url, "_blank", "noopener");
+                      setTimeout(() => URL.revokeObjectURL(url), 60000);
+                    }
+                  }}
+                >
+                  {lang === "VI" ? "Tiếng Việt" : "English"} <ArrowUpRight />
+                </a>
+                <a href={assets[lang]} download={`Tran-Ngoc-An-${lang}.pdf`}>
+                  {t("Download PDF", "Tải PDF")} <Download />
+                </a>
+              </div>
+            ))}
           </section>
           {email && (
             <section className="wrap" id="contact" data-section data-reveal>
               <h2>
-                {t("Get in touch", "Liên hệ")}
+                {t("Let’s work together", "Cùng làm việc nhé")}
                 <span>.</span>
               </h2>
               <div className="contact">
                 <div>
+                  <p>
+                    {t(
+                      "I’m open to frontend roles and conversations about React.",
+                      "Mình sẵn sàng trao đổi về cơ hội làm việc ở vị trí Frontend Developer.",
+                    )}
+                  </p>
                   <a href={"mailto:" + email}>{email} ↗</a>
                   {(facebook || zalo) && (
                     <p>

@@ -1,22 +1,53 @@
 import React from "react";
 import { Fish, Plus } from "lucide-react";
 
-export function Career({ t, jobs, skills, swim }) {
+import { ArrowUpRight } from "lucide-react";
+import ocean from "./assets/ocean.webp";
+export function Career({ t, jobs, open }) {
+  const bullets = [
+    [
+      t(
+        "I build registration, vessel renaming and promotion workflows in React and TypeScript. I connect forms and tables to REST APIs, validate entries and handle errors.",
+        "Mình xây dựng các luồng đăng ký, đổi tên tàu và quản lý khuyến mãi bằng React và TypeScript. Mình kết nối form và bảng dữ liệu với REST API, kiểm tra đầu vào và xử lý lỗi.",
+      ),
+      t(
+        "I maintain shared components, trace issues with backend engineers and QA, and support other modules when changes overlap.",
+        "Mình bảo trì component dùng chung, phối hợp với backend và QA để tìm nguyên nhân lỗi, hỗ trợ các module khác khi thay đổi liên quan đến nhiều nhóm.",
+      ),
+      t(
+        "I divide work across four people, estimate delivery times, onboard new teammates and report progress to teams in Da Nang, Hanoi and China.",
+        "Với nhóm 4 người, mình chia việc, ước lượng thời gian và hướng dẫn thành viên mới. Mình báo cáo tiến độ và phối hợp với các nhóm ở Đà Nẵng, Hà Nội và Trung Quốc.",
+      ),
+    ],
+    [
+      t(
+        "I joined as an intern and stayed on to develop internal employee tools and sales websites for Japanese clients.",
+        "Từ vị trí thực tập sinh, mình tiếp tục làm frontend cho các ứng dụng nội bộ và website bán hàng phục vụ khách hàng Nhật Bản.",
+      ),
+      t(
+        "I turned designs into interactive screens, connected them to APIs and handled loading, empty and error states. I worked with the team to diagnose and fix UI defects.",
+        "Mình chuyển thiết kế thành màn hình tương tác, tích hợp API và xử lý các trạng thái đang tải, chưa có dữ liệu và gặp lỗi. Mình cùng nhóm kiểm tra và sửa lỗi giao diện.",
+      ),
+    ],
+    [],
+  ];
   return (
-    <>
-      <section id="about" data-section>
-        <div className="wrap split">
+    <section id="about" data-section>
+      <div className="wrap">
+        <h2 data-reveal>
+          {t("Experience", "Kinh nghiệm")}
+          <span>.</span>
+        </h2>
+        <div className="split history">
           <div className="side">
-            <h2 data-reveal>
-              {t("Experience", "Kinh nghiệm")}
-              <span>.</span>
-            </h2>
-            <p data-reveal>
-              {t(
-                "Nearly five years building frontends, from an internship in February 2022 to module ownership at AvePoint. I work across implementation, maintenance and team coordination.",
-                "Gần 5 năm phát triển frontend, từ kỳ thực tập tháng 02/2022 đến phụ trách module tại AvePoint. Công việc của mình trải từ xây dựng tính năng, bảo trì hệ thống đến điều phối nhóm.",
-              )}
-            </p>
+            <button className="feature" onClick={open} data-reveal>
+              <img src={ocean} alt="" />
+              <small>AvePoint · 06/2025 – {t("Present", "Nay")}</small>
+              <strong>{t("Vessel management", "Quản lý tàu")}</strong>
+              <span>
+                {t("Explore the project", "Khám phá dự án")} <ArrowUpRight />
+              </span>
+            </button>
             <div className="numbers" data-reveal>
               {[
                 [4, t("in my team", "người trong nhóm")],
@@ -31,102 +62,27 @@ export function Career({ t, jobs, skills, swim }) {
             </div>
           </div>
           <div className="timeline">
-            {jobs.map(([date, name, role, body], index) => (
+            {jobs.map(([date, name, role], i) => (
               <article key={date}>
                 <div data-reveal>
                   <small>{date}</small>
                   <h3>{name}</h3>
                   <strong>{role}</strong>
-                  <p>
-                    {index === 0
-                      ? t(
-                          "I build React interfaces for vessel management at AvePoint. Our teams in Da Nang, Hanoi and China work on the same platform. I coordinate the frontend work for one module, estimate tasks, report progress and help resolve issues across modules.",
-                          "Mình phát triển giao diện React cho phần mềm quản lý tàu tại AvePoint, phối hợp với các nhóm ở Đà Nẵng, Hà Nội và Trung Quốc. Trong module mình phụ trách, mình chia việc, ước lượng thời gian, báo cáo tiến độ và hỗ trợ xử lý các vấn đề kỹ thuật giữa các nhóm.",
-                        )
-                      : index === 1
-                        ? body
-                        : t(
-                            "I started my internship at Monstarlab during my final year, moving from coursework to building interfaces for a project team.",
-                            "Năm cuối đại học, mình bắt đầu thực tập tại Monstarlab và có cơ hội đưa những gì đã học vào dự án thực tế.",
-                          )}
-                  </p>
-                  {index < 2 && (
-                    <ul className="responsibilities">
-                      {(index === 0
-                        ? [
-                            t(
-                              "Build React / TypeScript forms, tables and validation for business workflows.",
-                              "Xây dựng form, bảng dữ liệu và validation bằng React / TypeScript theo nghiệp vụ.",
-                            ),
-                            t(
-                              "Integrate REST APIs and handle loading, empty and error states.",
-                              "Tích hợp REST API, xử lý trạng thái tải, dữ liệu trống và lỗi.",
-                            ),
-                            t(
-                              "Investigate defects and refactor shared components across existing modules.",
-                              "Điều tra lỗi, bảo trì module và refactor component dùng chung.",
-                            ),
-                            t(
-                              "Estimate work, distribute tasks, report progress and own a four-person module.",
-                              "Ước lượng thời gian, phân chia công việc, báo cáo tiến độ và phụ trách module 4 người.",
-                            ),
-                            t(
-                              "Onboard teammates and support modules across Da Nang, Hanoi and China.",
-                              "Hướng dẫn thành viên mới, hỗ trợ các module tại Đà Nẵng, Hà Nội và Trung Quốc.",
-                            ),
-                          ]
-                        : [
-                            t(
-                              "Joined as an intern and continued as a frontend developer.",
-                              "Bắt đầu với vai trò thực tập sinh, sau đó tiếp tục làm Frontend Developer.",
-                            ),
-                            t(
-                              "Contributed to internal employee applications and sales websites for Japanese clients.",
-                              "Tham gia ứng dụng nội bộ và website bán hàng cho khách hàng Nhật Bản.",
-                            ),
-                            t(
-                              "Implemented designs, client-side logic, API integration and bug fixes with the project team.",
-                              "Triển khai thiết kế, logic phía client, tích hợp API và sửa lỗi cùng nhóm dự án.",
-                            ),
-                          ]
-                      ).map((text) => (
-                        <li key={text}>{text}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {index < 2 && (
-                    <details className="company-project">
-                      <summary>
-                        {index === 0
-                          ? t(
-                              "ISS · Vessel management · 06/2025–present",
-                              "ISS · Quản lý tàu · 06/2025–nay",
-                            )
-                          : t(
-                              "Internal tools & sales websites",
-                              "Ứng dụng nội bộ & website bán hàng",
-                            )}
-                        <Plus />
-                      </summary>
-                      <p>
-                        {index === 0
-                          ? t(
-                              "React and TypeScript forms, tables, validation and REST APIs. Vessel registration, renaming and promotion workflows. Reusable components, investigation, bug fixing and refactoring across modules. Module ownership, task estimates, onboarding and coordination across Da Nang, Hanoi and China.",
-                              "Phát triển form, bảng dữ liệu, validation và tích hợp REST API bằng React, TypeScript. Triển khai luồng đăng ký, đổi tên tàu và quản lý khuyến mãi. Xây dựng component dùng chung, điều tra lỗi, sửa lỗi và refactor giữa các module. Phụ trách module, chia việc, ước lượng thời gian và hướng dẫn thành viên mới.",
-                            )
-                          : t(
-                              "Contributed to internal employee applications and sales projects for Japanese clients. Built interfaces from designs, implemented client-side logic, integrated APIs and fixed bugs as an intern and frontend developer.",
-                              "Tham gia ứng dụng dành cho nhân viên nội bộ và dự án bán hàng cho khách hàng Nhật Bản. Triển khai giao diện theo thiết kế, xử lý logic phía client, tích hợp API và sửa lỗi từ giai đoạn thực tập đến Frontend Developer.",
-                            )}
-                      </p>
-                    </details>
-                  )}
+                  {bullets[i].map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
                 </div>
               </article>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+export function Skills({ t, skills, swim }) {
+  return (
+    <>
       <section id="skills" className="wrap split" data-section>
         <div className="side">
           <h2 data-reveal>

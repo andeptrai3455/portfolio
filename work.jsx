@@ -14,91 +14,42 @@ import {
   Mic,
   LockKeyhole,
 } from "lucide-react";
-import {
-  siReact,
-  siTypescript,
-  siRedux,
-  siTailwindcss,
-  siSupabase,
-  siGit,
-  siSass,
-} from "simple-icons";
+import { siReact, siTypescript, siRedux, siTailwindcss } from "simple-icons";
 import ocean from "./assets/ocean.webp";
 import rirao from "./assets/rirao.jpg";
 import { scrollToSlide } from "./motion";
 
-const brands = [
-  [siReact, "#08b7dc"],
-  [siTypescript],
-  [siRedux],
-  [siTailwindcss, "#12b7d5"],
-  [siSass],
-  [siSupabase, "#34bd89"],
-  [siGit],
-  [{ title: "Figma" }],
-];
-function BrandGroup({ duplicate }) {
-  return (
-    <div className="brand-group" aria-hidden={duplicate}>
-      {brands.map(([icon, color]) => (
-        <div key={icon.title}>
-          {icon.path ? (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill={color || "#" + icon.hex}
-            >
-              <path d={icon.path} />
-            </svg>
-          ) : (
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path fill="#f24e1e" d="M12 0H8a4 4 0 000 8h4Z" />
-              <path fill="#ff7262" d="M12 0h4a4 4 0 010 8h-4Z" />
-              <path fill="#a259ff" d="M12 8H8a4 4 0 000 8h4Z" />
-              <circle fill="#1abcfe" cx="16" cy="12" r="4" />
-              <path fill="#0acf83" d="M12 16H8a4 4 0 104 4Z" />
-            </svg>
-          )}
-          {icon.title}
-        </div>
-      ))}
-    </div>
-  );
-}
 export function FloatingSkills() {
   return (
-    <div
-      className="floating-skills"
-      aria-label="React, TypeScript, Redux, Tailwind CSS"
-    >
+    <div className="floating-skills">
       {[siReact, siTypescript, siRedux, siTailwindcss].map((icon, i) => (
-        <div
-          className={"floating-tech tech-" + i}
+        <a
+          className={"orbit orbit-" + i}
           key={icon.title}
-          style={{ "--brand": "#" + icon.hex, "--delay": i * -0.9 + "s" }}
+          style={{
+            "--brand": ["#00aeda", "#3178c6", "#764abc", "#00b8d9"][i],
+            "--delay": i * -1.35 + "s",
+          }}
+          aria-label={icon.title}
+          href="#skills"
+          onClick={(e) => {
+            e.preventDefault();
+            const group =
+              document.querySelectorAll("#skills details")[i === 3 ? 1 : 0];
+            group.open = true;
+            group.querySelector("summary").focus({ preventScroll: true });
+            group.scrollIntoView({ block: "center" });
+          }}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d={icon.path} />
           </svg>
           <span>{icon.title}</span>
-        </div>
+        </a>
       ))}
     </div>
   );
 }
-export function Brands() {
-  return (
-    <div className="brand-band">
-      <div className="brands wrap">
-        <div className="brand-track">
-          <BrandGroup />
-          <BrandGroup duplicate />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Phone({ t }) {
   return (
     <div className="phone" aria-hidden="true">
@@ -149,10 +100,12 @@ function Browser({ beach, title }) {
         </span>
       </div>
       <img alt="" loading="lazy" src={beach} />
-      <div className="resort">
-        {title}
-        <small>VILLA · TAM TIẾN</small>
-      </div>
+      {beach !== rirao && (
+        <div className="resort">
+          {title}
+          <small>VILLA · TAM TIẾN</small>
+        </div>
+      )}
     </div>
   );
 }

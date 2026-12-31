@@ -180,7 +180,9 @@ try {
     await page.keyboard.press("Escape");
     await page.locator("dialog[open]").waitFor({ state: "hidden" });
   };
-  await details(p, ".ocean");
+  await details(p, ".feature");
+  await p.locator("nav a[href$='#work']").click();
+  await details(p, ".family");
   await pose(p, 0);
   await p.locator(".stepper button").last().click();
   await p.waitForFunction(
@@ -189,7 +191,7 @@ try {
         document.querySelector(".rail").style.getPropertyValue("--slide"),
       ) === 1,
   );
-  await details(p, ".family");
+  await details(p, ".rirao");
   await p.locator(".stepper button").last().press("ArrowRight");
   await p.waitForFunction(
     () =>
